@@ -1,8 +1,47 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>观象 · 四柱排盘</title><meta name="description" content="输入出生时间与地点，生成四柱八字、五行旺衰、大运流年与命理解读。"><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"><style>
-:root{--paper:#F4EFE4;--paper-2:#FBF8F1;--ink:#1D1B18;--ink-2:#3D3830;--muted:#8A8175;--line:rgba(29,27,24,.10);--line-2:rgba(29,27,24,.06);--zhu:#9C3A2E;--zhu-soft:#C05B4A;--jin:#A9854E;--dark:#161513;--mu:#4A7A57;--huo:#B04A34;--tu:#9A7434;--jin2:#9C8455;--shui:#39637F;--radius:4px;--shadow:0 1px 2px rgba(29,27,24,.04), 0 8px 24px -12px rgba(29,27,24,.18);}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>观象 · 四柱排盘</title>
+<meta name="description" content="输入出生时间与地点，生成四柱八字、五行旺衰、大运流年与命理解读。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 基础 ============ */
+:root{
+  --paper:#F4EFE4;
+  --paper-2:#FBF8F1;
+  --ink:#1D1B18;
+  --ink-2:#3D3830;
+  --muted:#8A8175;
+  --line:rgba(29,27,24,.10);
+  --line-2:rgba(29,27,24,.06);
+  --zhu:#9C3A2E;
+  --zhu-soft:#C05B4A;
+  --jin:#A9854E;
+  --dark:#161513;
+  --mu:#4A7A57;
+  --huo:#B04A34;
+  --tu:#9A7434;
+  --jin2:#9C8455;
+  --shui:#39637F;
+  --radius:4px;
+  --shadow:0 1px 2px rgba(29,27,24,.04), 0 8px 24px -12px rgba(29,27,24,.18);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(circle at 12% 8%, rgba(169,133,78,.09), transparent 42%),radial-gradient(circle at 88% 2%, rgba(156,58,46,.06), transparent 38%),repeating-linear-gradient(0deg, rgba(29,27,24,.014) 0 1px, transparent 1px 3px);background-attachment:fixed;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(169,133,78,.09), transparent 42%),
+    radial-gradient(circle at 88% 2%, rgba(156,58,46,.06), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(29,27,24,.014) 0 1px, transparent 1px 3px);
+  background-attachment:fixed;
+}
 h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC",STSong,serif;font-weight:600;margin:0;line-height:1.35;letter-spacing:.01em}
 p{margin:0 0 .9em}
 a{color:inherit;text-decoration:none}
@@ -10,15 +49,29 @@ button{font-family:inherit}
 .wrap{max-width:820px;margin:0 auto;padding:0 24px}
 .serif{font-family:"Noto Serif SC","Songti SC",STSong,serif}
 .hidden{display:none!important}
-.nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(140%) blur(12px);background:rgba(244,239,228,.86);border-bottom:1px solid var(--line-2);}
+
+/* ============ 顶栏 ============ */
+.nav{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:saturate(140%) blur(12px);
+  background:rgba(244,239,228,.86);
+  border-bottom:1px solid var(--line-2);
+}
 .nav-in{max-width:820px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
-.seal{width:30px;height:30px;border-radius:3px;background:var(--zhu);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);}
+.seal{
+  width:30px;height:30px;border-radius:3px;background:var(--zhu);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+}
 .brand-t{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.12em}
 .brand-s{font-size:11px;color:var(--muted);letter-spacing:.18em;margin-left:2px}
 .nav-sp{flex:1}
 .nav-link{font-size:13px;color:var(--ink-2);padding:6px 10px;border-radius:3px}
 .nav-link:hover{background:rgba(29,27,24,.05)}
+
+/* ============ 首页 ============ */
 .hero{padding-top:56px;padding-bottom:8px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--jin);text-transform:uppercase;margin-bottom:18px}
@@ -28,7 +81,12 @@ button{font-family:inherit}
 .hero-meta{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap}
 .hero-meta div{font-size:12px;color:var(--muted);letter-spacing:.04em}
 .hero-meta strong{display:block;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink);font-weight:600;letter-spacing:0}
-.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+
+/* 表单卡 */
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
 .form{padding:26px 24px 22px}
 .form-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
 .form-h h3{font-size:17px;letter-spacing:.04em}
@@ -36,10 +94,19 @@ button{font-family:inherit}
 .field{margin-bottom:14px}
 .label{display:block;font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:7px}
 .seg{display:flex;background:rgba(29,27,24,.045);border-radius:3px;padding:3px;gap:2px}
-.seg button{flex:1;border:0;background:transparent;padding:8px 0;font-size:13px;color:var(--ink-2);border-radius:2px;cursor:pointer;transition:.18s;letter-spacing:.06em;}
+.seg button{
+  flex:1;border:0;background:transparent;padding:8px 0;font-size:13px;color:var(--ink-2);
+  border-radius:2px;cursor:pointer;transition:.18s;letter-spacing:.06em;
+}
 .seg button.on{background:var(--paper-2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09);font-weight:500}
 .row3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
-select,input[type=number],input[type=text],input[type=time]{width:100%;border:1px solid var(--line);background:#fff;border-radius:3px;padding:9px 10px;font-size:14px;color:var(--ink);font-family:inherit;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238A8175'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+select,input[type=number],input[type=text],input[type=time]{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:3px;
+  padding:9px 10px;font-size:14px;color:var(--ink);font-family:inherit;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238A8175'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
 input[type=time],input[type=number]{background-image:none}
 .help-link{font-size:11.5px;color:var(--jin);cursor:pointer}
 select:focus,input:focus{outline:none;border-color:var(--jin);box-shadow:0 0 0 3px rgba(169,133,78,.12)}
@@ -48,19 +115,48 @@ select:focus,input:focus{outline:none;border-color:var(--jin);box-shadow:0 0 0 3
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
 .check input{accent-color:var(--zhu);width:14px;height:14px}
 .tip{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:6px}
-.btn{width:100%;border:0;border-radius:3px;padding:13px 0;font-size:15px;letter-spacing:.18em;background:var(--ink);color:#F7F3EA;cursor:pointer;font-family:"Noto Serif SC",serif;transition:.18s;margin-top:8px;}
+.btn{
+  width:100%;border:0;border-radius:3px;padding:13px 0;font-size:15px;letter-spacing:.18em;
+  background:var(--ink);color:#F7F3EA;cursor:pointer;font-family:"Noto Serif SC",serif;
+  transition:.18s;margin-top:8px;
+}
 .btn:hover{background:#000}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);letter-spacing:.1em}
 .btn.ghost:hover{background:rgba(29,27,24,.04)}
 .err{color:var(--zhu);font-size:12.5px;margin-top:8px;display:none}
+
+/* 功能矩阵 */
 .section{padding-top:56px;padding-bottom:56px}
 .section-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;gap:16px}
 .section-h h2{font-size:24px}
 .section-h p{font-size:12.5px;color:var(--muted);margin:0;letter-spacing:.06em}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tool{
+  padding:20px 18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.42);
+  transition:.2s;position:relative;overflow:hidden;
+}
+.tool:hover{background:var(--paper-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tool .idx{font-family:"Noto Serif SC",serif;font-size:11px;color:var(--jin);letter-spacing:.2em}
+.tool h4{font-size:16px;margin:8px 0 6px}
+.tool p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+.tool .tag{position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:.1em;padding:2px 6px;border-radius:2px}
+.tag.on{background:rgba(156,58,46,.1);color:var(--zhu)}
+.tag.soon{background:rgba(29,27,24,.06);color:var(--muted)}
+.tool.disabled{opacity:.62}
+.tool.disabled:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.42)}
+
+/* 逻辑说明 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper-2);padding:20px 18px}
+.step b{display:block;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--jin);letter-spacing:.14em;margin-bottom:8px}
+.step p{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.8}
+
 footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:24px}
 section[id],#logicSec{scroll-margin-top:72px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);line-height:1.9}
 .foot .disc{max-width:52em}
+
+/* ============ 结果页 ============ */
 .result{padding-top:28px;padding-bottom:64px}
 .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .rhead h2{font-size:26px;letter-spacing:.04em}
@@ -68,23 +164,36 @@ section[id],#logicSec{scroll-margin-top:72px}
 .rhead .sub b{font-weight:500;color:var(--ink-2)}
 .back{font-size:12.5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px}
 .back:hover{color:var(--zhu)}
-.pan{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.pan-top{display:grid;grid-template-columns:64px repeat(4,1fr);border-bottom:1px solid var(--line)}
-.pan-top>div{padding:10px 6px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--muted);border-left:1px solid var(--line-2)}
-.pan-top>div:first-child{border-left:0}
-.pan-top .day{background:rgba(156,58,46,.05);color:var(--zhu)}
-.pan-body{display:grid;grid-template-columns:64px repeat(4,1fr)}
-.pan-lab{padding:8px 6px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.08em;border-top:1px solid var(--line-2);display:flex;align-items:center;justify-content:center}
-.pan-cell{padding:8px 4px;text-align:center;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2);font-size:13px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}
-.pan-body>.pan-cell:nth-child(5n+2),.pan-body>.pan-lab:nth-child(5n+1){border-left:0}
-.gz-big{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.15;font-weight:600}
-.gz-big.s{font-size:30px}
+
+/* 九宫盘 */
+.zj{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.zj-bar{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.zj-bar>div{padding:8px 4px;text-align:center;border-left:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;gap:3px}
+.zj-bar>div:first-child{border-left:0}
+.zj-bar span{font-size:10px;color:var(--muted);letter-spacing:.14em}
+.zj-bar i{font-style:normal;font-family:"Noto Serif SC",serif;font-size:13.5px;color:var(--ink);line-height:1.3}
+.zj-gz i{display:flex;flex-direction:column;font-size:19px;font-weight:600;line-height:1.12}
+.zj-gz i b{font-weight:600}
+.jg{display:grid;grid-template-columns:repeat(3,1fr)}
+.jg-cell{border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-height:152px}
+.jg-cell:nth-child(3n+1){border-left:0}
+.jg-cell.center{background:rgba(156,58,46,.045)}
+.jg-h{font-size:10px;color:var(--muted);letter-spacing:.18em}
+.jg-cell.center .jg-h{color:var(--zhu)}
+.jg-gz{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.08;font-weight:600}
+.jg-cell.center .jg-gz{font-size:34px}
+.jg-meta{font-size:11px;color:var(--zhu);letter-spacing:.04em}
+.jg-list{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.jg-aux{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink-2);padding:0 2px}
+.jg-aux span{font-size:10px;color:var(--muted);letter-spacing:.1em}
+.jg-aux b{font-weight:500}
 .wx-mu{color:var(--mu)}.wx-huo{color:var(--huo)}.wx-tu{color:var(--tu)}.wx-jin{color:var(--jin2)}.wx-shui{color:var(--shui)}
 .pill{font-size:11px;padding:1px 7px;border-radius:2px;background:rgba(29,27,24,.05);color:var(--ink-2);letter-spacing:.02em;white-space:nowrap}
 .pill.zhu{background:rgba(156,58,46,.1);color:var(--zhu)}
 .hide-line{font-size:11.5px;color:var(--ink-2);line-height:1.6}
 .hide-line i{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:2px}
-.daycol{background:rgba(156,58,46,.035)}
+
+/* 五行 */
 .panel{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);padding:22px;margin-top:16px}
 .panel-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;gap:12px}
 .panel-h h3{font-size:16px;letter-spacing:.06em}
@@ -94,19 +203,28 @@ section[id],#logicSec{scroll-margin-top:72px}
 .bar-track{display:block;height:8px;background:rgba(29,27,24,.06);border-radius:99px;overflow:hidden}
 .bar-fill{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .bar-num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 指标 */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .metric{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);padding:14px 14px 12px}
 .metric b{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:400;margin-bottom:6px}
 .metric strong{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:600;letter-spacing:.02em}
 .metric i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:3px}
+
+/* 神煞 */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink-2);cursor:default}
 .chip b{font-weight:500;color:var(--ink)}
 .chip .c-where{color:var(--jin);margin-left:4px;font-size:11px}
+
+/* 大运 */
 .dy-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .dy-scroll::-webkit-scrollbar{height:4px}
 .dy-scroll::-webkit-scrollbar-thumb{background:rgba(29,27,24,.16);border-radius:9px}
-.dy{flex:0 0 84px;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:3px;padding:12px 6px 10px;text-align:center;cursor:pointer;transition:.18s;}
+.dy{
+  flex:0 0 84px;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:3px;
+  padding:12px 6px 10px;text-align:center;cursor:pointer;transition:.18s;
+}
 .dy:hover{border-color:var(--jin)}
 .dy.on{background:var(--ink);border-color:var(--ink)}
 .dy.on .dy-gz,.dy.on .dy-age,.dy.on .dy-yr{color:#F7F3EA}
@@ -122,6 +240,8 @@ section[id],#logicSec{scroll-margin-top:72px}
 .ln.on{border-color:var(--zhu);background:rgba(156,58,46,.05)}
 .ln b{display:block;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600}
 .ln span{font-size:10px;color:var(--muted)}
+
+/* 解读 */
 .read-sec{padding:26px 0 22px;border-top:1px solid var(--line)}
 .read-sec:first-child{border-top:0}
 .read-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
@@ -132,8 +252,17 @@ section[id],#logicSec{scroll-margin-top:72px}
 .read-stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
 .read-stats div{font-size:11px;color:var(--muted);letter-spacing:.06em}
 .read-stats b{display:block;font-family:"Noto Serif SC",serif;font-size:15px;color:var(--ink);font-weight:600;margin-top:2px}
+
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .quick span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);background:rgba(255,255,255,.6);padding:5px 10px;border-radius:2px}
+
+/* 逻辑链 */
+.logic{margin-top:10px}
+.logic-item{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:11px 0;border-top:1px dashed var(--line)}
+.logic-item:first-child{border-top:0}
+.logic-item b{font-size:11.5px;color:var(--jin);letter-spacing:.08em;font-weight:500}
+.logic-item p{font-size:13px;margin:0;color:var(--ink-2);line-height:1.8}
+.logic-item code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(29,27,24,.055);padding:1px 5px;border-radius:2px;color:var(--ink)}
 .disc-box{margin-top:28px;padding:16px 18px;border:1px solid var(--line);background:rgba(29,27,24,.025);font-size:11.5px;color:var(--muted);line-height:1.85;border-radius:2px}
 .basis-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .basis-cards>div{background:var(--paper-2);padding:20px 18px}
@@ -141,55 +270,1361 @@ section[id],#logicSec{scroll-margin-top:72px}
 .basis-cards p{font-size:12.5px;color:var(--ink-2);line-height:1.85;margin:0}
 .basis{margin-top:28px;padding:16px 18px;border-left:2px solid var(--jin);background:rgba(169,133,78,.06);font-size:12.5px;color:var(--ink-2);line-height:1.95;border-radius:0 2px 2px 0}
 .basis b{color:var(--ink);font-weight:600;letter-spacing:.04em}
+
+/* ============ 移动端 ============ */
 @media (max-width:720px){
-.wrap{padding:0 18px}
-.nav-in{padding:11px 18px}
-.brand-t{font-size:15px}
-.brand-s{display:none}
-.hero{padding-top:28px;padding-bottom:4px}
-.hero-grid{grid-template-columns:1fr;gap:26px}
-.hero h1{font-size:32px;line-height:1.28}
-.hero-sub{font-size:14px;margin-top:14px}
-.hero-meta{margin-top:18px;gap:20px}
-.hero-meta strong{font-size:17px}
-.form{padding:20px 16px 18px}
-.basis-cards{grid-template-columns:1fr}
-.basis-cards>div{padding:16px 14px}
-.basis{margin-top:20px;padding:14px 14px;font-size:12px}
-.section{padding-top:36px;padding-bottom:36px}
-.section-h h2{font-size:20px}
-.result{padding-top:18px;padding-bottom:44px}
-.rhead h2{font-size:21px}
-.rhead{gap:6px;margin-bottom:14px}
-.pan-top{grid-template-columns:44px repeat(4,1fr)}
-.pan-body{grid-template-columns:44px repeat(4,1fr)}
-.pan-top>div{padding:8px 2px;font-size:9.5px;letter-spacing:.06em}
-.pan-lab{font-size:9px;padding:7px 2px}
-.pan-cell{font-size:11px;padding:7px 2px}
-.gz-big{font-size:28px}
-.gz-big.s{font-size:25px}
-.pill{font-size:10px;padding:1px 5px}
-.hide-line{font-size:9.5px;line-height:1.5;word-break:break-all;display:block;width:100%}
-.panel{padding:16px 14px}
-.metrics{grid-template-columns:1fr 1fr;gap:8px}
-.metric{padding:12px}
-.metric strong{font-size:17px}
-.ln-grid{grid-template-columns:repeat(4,1fr)}
-.read-h{flex-wrap:wrap;gap:8px}
-.read-h h3{font-size:18px}
-.read-h .lead{margin-left:0;width:100%;text-align:left}
-.read-sec p{font-size:14px;line-height:1.9}
-.foot{flex-direction:column;gap:10px}
+  .wrap{padding:0 18px}
+  .nav-in{padding:11px 18px}
+  .brand-t{font-size:15px}
+  .brand-s{display:none}
+  .hero{padding-top:28px;padding-bottom:4px}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero h1{font-size:32px;line-height:1.28}
+  .hero-sub{font-size:14px;margin-top:14px}
+  .hero-meta{margin-top:18px;gap:20px}
+  .hero-meta strong{font-size:17px}
+  .form{padding:20px 16px 18px}
+  .grid4{grid-template-columns:1fr 1fr;gap:8px}
+  .tool{padding:16px 14px}
+  .tool h4{font-size:15px}
+  .steps{grid-template-columns:1fr}
+  .basis-cards{grid-template-columns:1fr}
+  .basis-cards>div{padding:16px 14px}
+  .basis{margin-top:20px;padding:14px 14px;font-size:12px}
+  .section{padding-top:36px;padding-bottom:36px}
+  .section-h h2{font-size:20px}
+  .result{padding-top:18px;padding-bottom:44px}
+  .rhead h2{font-size:21px}
+  .rhead{gap:6px;margin-bottom:14px}
+  .zj-bar>div{padding:7px 2px}
+  .zj-bar span{font-size:9px;letter-spacing:.06em}
+  .zj-bar i{font-size:12px}
+  .zj-gz i{font-size:16px}
+  .jg-cell{padding:9px 5px 8px;gap:4px;min-height:0}
+  .jg-h{font-size:9px;letter-spacing:.1em}
+  .jg-gz{font-size:24px}
+  .jg-cell.center .jg-gz{font-size:27px}
+  .jg-aux{font-size:10px}
+  .jg-aux span{font-size:9px}
+  .jg-meta{font-size:10px}
+  .pill{font-size:10px;padding:1px 5px}
+  .hide-line{font-size:9.5px;line-height:1.5;word-break:break-all;display:block;width:100%}
+  .panel{padding:16px 14px}
+  .metrics{grid-template-columns:1fr 1fr;gap:8px}
+  .metric{padding:12px}
+  .metric strong{font-size:17px}
+  .ln-grid{grid-template-columns:repeat(4,1fr)}
+  .read-h{flex-wrap:wrap;gap:8px}
+  .read-h h3{font-size:18px}
+  .read-h .lead{margin-left:0;width:100%;text-align:left}
+  .read-sec p{font-size:14px;line-height:1.9}
+  .logic-item{grid-template-columns:60px 1fr;gap:10px}
+  .foot{flex-direction:column;gap:10px}
 }
 @media (max-width:360px){
-.pan-top{grid-template-columns:38px repeat(4,1fr)}
-.pan-body{grid-template-columns:38px repeat(4,1fr)}
-.gz-big{font-size:25px}
-.ln-grid{grid-template-columns:repeat(3,1fr)}
+  .jg-gz{font-size:21px}
+  .jg-cell.center .jg-gz{font-size:24px}
+  .jg-cell{padding:8px 3px 7px}
+  .jg-aux{font-size:9.5px}
+  .ln-grid{grid-template-columns:repeat(3,1fr)}
 }
-</style></head><body><div class="nav"><div class="nav-in"><div class="brand" onclick="App.home()"><div class="seal">观</div><div><div class="brand-t">观象</div></div><div class="brand-s">四柱排盘</div></div><div class="nav-sp"></div><a class="nav-link" onclick="App.home()">排盘</a><a class="nav-link" onclick="App.scrollTo('#logicSec')">依据</a></div></div><section id="view-home"><div class="wrap hero"><div class="hero-grid"><div><div class="eyebrow">四柱八字 · 在线排盘</div><h1>把出生时刻<br>读成一张<em>命盘</em></h1><p class="hero-sub">
-输入公历或农历生日、时辰与出生地，系统按真太阳时校正后排出年、月、日、时四柱，
-并推演藏干十神、五行旺衰、大运流年，最后按命理规则生成一份可逐条追溯的解读。
-</p><div class="hero-meta"><div><strong>4 柱</strong>年月日时</div><div><strong>10 神</strong>比财官印食</div><div><strong>10 步</strong>大运推演</div><div><strong>20+</strong>神煞校验</div></div></div><div class="card form"><div class="form-h"><h3>开始排盘</h3><span>输入出生信息</span></div><div class="field"><div class="seg" id="segCalendar"><button class="on" data-v="solar">公历</button><button data-v="lunar">农历</button></div></div><div class="field"><label class="label">出生日期</label><div class="row3"><select id="fYear"></select><select id="fMonth"></select><select id="fDay"></select></div><div class="tip" id="leapTip" style="display:none"><label class="check"><input type="checkbox" id="fLeap"> 该月为闰月</label></div></div><div class="field"><label class="label">出生时间</label><div class="row2"><div class="time-pair"><select id="fHour"></select><span>时</span><select id="fMin"></select><span>分</span></div><select id="fTimeKnown"><option value="1">时辰确定</option><option value="0">时辰不详</option></select></div><div class="tip">时辰不详时按正午 12:00 起盘，时柱仅供参考。</div></div><div class="field"><label class="label">性别</label><div class="seg" id="segGender"><button class="on" data-v="男">男</button><button data-v="女">女</button></div></div><div class="field"><label class="label">出生地（用于真太阳时校正）</label><div class="row2"><select id="fCity"></select><input type="number" id="fLon" step="0.01" placeholder="经度" value="116.41"></div><div class="tip"><label class="check"><input type="checkbox" id="fTST" checked> 启用真太阳时校正（经度差 + 均时差）</label></div></div><button class="btn" id="btnGo">排 盘</button><div class="err" id="fErr"></div></div></div></div><div class="wrap section" id="logicSec"><div class="section-h"><h2>推演依据</h2><p>依子平古法次第推演，条条可溯</p></div><div class="basis-cards"><div><b>真太阳时起盘</b><p>按出生地经度与均时差校正时刻，节气分月、干支纪日定柱；历法数据覆盖 1900–2100，四柱与农历交叉校验。</p></div><div><b>子平法取象</b><p>十神、藏干、旺衰、神煞、大运逐项比对，取象口径统一，同一命盘得同一结论。</p></div><div><b>断语规则库</b><p>每条结论都对应命盘上的具体特征，可自行对照核实；所谈为倾向与节奏，留出个人选择的空间。</p></div></div></div><footer><div class="wrap foot"><div class="disc"><strong style="color:var(--ink-2);font-weight:500">说明</strong>：本工具依据传统子平命理规则生成内容，属传统文化与自我认知参考，
-不构成医疗、投资、法律或婚姻决策建议，也不对未来作确定性预测。请理性看待。
-</div><div>观象 · 四柱排盘 v1.0</div></div></footer></section><section id="view-chart" class="hidden"><div class="wrap result"><div class="back" onclick="App.home()">← 返回重新排盘</div><div id="resultBody"></div></div></section><script src="data.js"></script><script src="engine.js"></script><script src="reading.js"></script><script src="app.js"></script></body></html>
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<div class="nav">
+  <div class="nav-in">
+    <div class="brand" onclick="App.home()">
+      <div class="seal">观</div>
+      <div>
+        <div class="brand-t">观象</div>
+      </div>
+      <div class="brand-s">四柱排盘</div>
+    </div>
+    <div class="nav-sp"></div>
+    <a class="nav-link" onclick="App.home()">排盘</a>
+    <a class="nav-link" onclick="App.scrollTo('#logicSec')">依据</a>
+  </div>
+</div>
+
+<!-- ===== 视图：首页 ===== -->
+<section id="view-home">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">四柱八字 · 在线排盘</div>
+        <h1>把出生时刻<br>读成一张<em>命盘</em></h1>
+        <p class="hero-sub">
+          输入公历或农历生日、时辰与出生地，系统按真太阳时校正后排出年、月、日、时四柱，
+          并推演藏干十神、五行旺衰、大运流年，最后按命理规则生成一份可逐条追溯的解读。
+        </p>
+        <div class="hero-meta">
+          <div><strong>4 柱</strong>年月日时</div>
+          <div><strong>10 神</strong>比财官印食</div>
+          <div><strong>10 步</strong>大运推演</div>
+          <div><strong>20+</strong>神煞校验</div>
+        </div>
+      </div>
+
+      <div class="card form">
+        <div class="form-h">
+          <h3>开始排盘</h3>
+          <span>输入出生信息</span>
+        </div>
+
+        <div class="field">
+          <div class="seg" id="segCalendar">
+            <button class="on" data-v="solar">公历</button>
+            <button data-v="lunar">农历</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">出生日期</label>
+          <div class="row3">
+            <select id="fYear"></select>
+            <select id="fMonth"></select>
+            <select id="fDay"></select>
+          </div>
+          <div class="tip" id="leapTip" style="display:none">
+            <label class="check"><input type="checkbox" id="fLeap"> 该月为闰月</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">出生时间</label>
+          <div class="row2">
+            <div class="time-pair">
+              <select id="fHour"></select>
+              <span>时</span>
+              <select id="fMin"></select>
+              <span>分</span>
+            </div>
+            <select id="fTimeKnown">
+              <option value="1">时辰确定</option>
+              <option value="0">时辰不详</option>
+            </select>
+          </div>
+          <div class="tip">时辰不详时按正午 12:00 起盘，时柱仅供参考。</div>
+        </div>
+
+        <div class="field">
+          <label class="label">性别</label>
+          <div class="seg" id="segGender">
+            <button class="on" data-v="男">男</button>
+            <button data-v="女">女</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">出生地（用于真太阳时校正）</label>
+          <div class="row2">
+            <select id="fCity"></select>
+            <input type="number" id="fLon" step="0.01" placeholder="经度" value="116.41">
+          </div>
+          <div class="tip">
+            <label class="check"><input type="checkbox" id="fTST" checked> 启用真太阳时校正（经度差 + 均时差）</label>
+          </div>
+        </div>
+
+        <button class="btn" id="btnGo">排 盘</button>
+        <div class="err" id="fErr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推演依据（背书式说明，不展开算法细目） -->
+  <div class="wrap section" id="logicSec">
+    <div class="section-h">
+      <h2>推演依据</h2>
+      <p>依子平古法次第推演，条条可溯</p>
+    </div>
+    <div class="basis-cards">
+      <div>
+        <b>真太阳时起盘</b>
+        <p>按出生地经度与均时差校正时刻，节气分月、干支纪日定柱；历法数据覆盖 1900–2100，四柱与农历交叉校验。</p>
+      </div>
+      <div>
+        <b>子平法取象</b>
+        <p>十神、藏干、旺衰、神煞、大运逐项比对，取象口径统一，同一命盘得同一结论。</p>
+      </div>
+      <div>
+        <b>断语规则库</b>
+        <p>每条结论都对应命盘上的具体特征，可自行对照核实；所谈为倾向与节奏，留出个人选择的空间。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="disc">
+        <strong style="color:var(--ink-2);font-weight:500">说明</strong>：本工具依据传统子平命理规则生成内容，属传统文化与自我认知参考，
+        不构成医疗、投资、法律或婚姻决策建议，也不对未来作确定性预测。请理性看待。
+      </div>
+      <div>观象 · 四柱排盘 v1.0</div>
+    </div>
+  </footer>
+</section>
+
+<!-- ===== 视图：结果 ===== -->
+<section id="view-chart" class="hidden">
+  <div class="wrap result">
+    <div class="back" onclick="App.home()">← 返回重新排盘</div>
+    <div id="resultBody"></div>
+  </div>
+</section>
+
+<script>/* ============================================================
+   四柱八字排盘引擎  v1.0
+   数据：1900-2100 节气时刻表（分钟级）、农历月表
+   说明：纯前端、无依赖，可直接内联进单页 HTML
+   ============================================================ */
+(function (root) {
+  'use strict';
+
+  /* ---------------- 0. 基础常量 ---------------- */
+  var GAN = '甲乙丙丁戊己庚辛壬癸';
+  var ZHI = '子丑寅卯辰巳午未申酉戌亥';
+  var GAN_WX = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+  var ZHI_WX = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+  var GAN_YIN_YANG = [1, -1, 1, -1, 1, -1, 1, -1, 1, -1]; // 1 阳 -1 阴
+  var WX_SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' }; // 我生
+  var WX_KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };    // 我克
+
+  var ZHI_HIDE = {
+    子: ['癸'], 丑: ['己', '癸', '辛'], 寅: ['甲', '丙', '戊'], 卯: ['乙'],
+    辰: ['戊', '乙', '癸'], 巳: ['丙', '庚', '戊'], 午: ['丁', '己'], 未: ['己', '丁', '乙'],
+    申: ['庚', '壬', '戊'], 酉: ['辛'], 戌: ['戊', '辛', '丁'], 亥: ['壬', '甲']
+  };
+  var HIDE_W = { 1: [1], 2: [0.7, 0.3], 3: [0.6, 0.28, 0.12] };
+
+  var NAYIN = ['海中金', '炉中火', '大林木', '路旁土', '剑锋金', '山头火', '涧下水', '城头土', '白蜡金', '杨柳木',
+    '泉中水', '屋上土', '霹雳火', '松柏木', '长流水', '沙中金', '山下火', '平地木', '壁上土', '金箔金',
+    '覆灯火', '天河水', '大驿土', '钗钏金', '桑柘木', '大溪水', '沙中土', '天上火', '石榴木', '大海水'];
+
+  var CHANG_SHENG = ['长生', '沐浴', '冠带', '临官', '帝旺', '衰', '病', '死', '墓', '绝', '胎', '养'];
+  // 各天干长生所在地支
+  var CS_START = { 甲: 11, 乙: 6, 丙: 2, 丁: 9, 戊: 2, 己: 9, 庚: 5, 辛: 0, 壬: 8, 癸: 3 };
+
+  var SHI_SHEN = {
+    same: ['比肩', '劫财'], out: ['食神', '伤官'], wealth: ['偏财', '正财'],
+    officer: ['七杀', '正官'], seal: ['偏印', '正印']
+  };
+
+  /* ---------------- 1. 内联数据解码 ---------------- */
+  var TERMS_B36 = "-36809157wrox2uxl7y63ynvyxkyw4yk2y0xxg2wz4wqawrmx2vxlay66ynyyxjyw3yk0y0wxg4wz6wqbwrnx2txl6y61yntyxfyw0yk0y0zxg8wzcwqewrox2rxl3y60ynuyxhyw3yk3y0zxg8wzawqewrnx2rxl3y60ynuyxjyw4yk2y0yxg5wz9wqewrox2uxl5y60ynryxeyw1yk1y0yxg6wz9wqfwrqx2xxl7y61ynsyxfyw0yk1y0yxg8wzbwqewrnx2txl3y5zynryxfyw0yk3y10xgawzbwqewrmx2qxl2y5zyntyxhyw2yk2y0yxg8wz9wqewrnx2sxl5y61ynvyxiyw3yk0y0xxg6wz9wqfwrqx2txl2y5xynpyxdyw0yk1y0zxg8wzbwqgwrqx2sxl2y5wynpyxfyw4yk5y11xg9wz8wqcwrmx2rxl4y5zynsyxhyw5yk4y11xg8wz8wqbwrlx2qxl3y5zynryxdyw1yk3y11xgawzcwqdwrnx2qxl2y5zynryxgyw2yk3y12xgdwzewqfwrlx2nxkxy5tynqyxfyw4yk6y13xgdwzewqgwrmx2oxkwy5synoyxgyw5yk6y13xgbwzcwqfwrox2rxl1y5wynqyxfyw4yk5y13xgawzcwqgwrpx2rxl1y5tynkyxayvzyk4y15xgewzgwqhwrox2qxkzy5uynmyxcyw2yk5y16xgewzewqfwrmx2pxkzy5xynryxgyw4yk4y13xgbwzewqfwrnx2pxkzy5wynpyxdyw1yk2y11xgbwzewqhwrqx2rxl1y5uynqyxfyw4yk5y13xgcwzdwqgwrmx2oxkxy5tynoyxgyw6yk9y16xgdwzcwqdwrkx2nxkxy5synoyxgyw7yk9y17xgdwzbwqdwrjx2nxkzy5vynryxgyw7yk9y17xgfwzewqewrkx2lxkvy5qynlyxcyw3yk7y19xgjwzjwqiwrmx2kxksy5nynjyxdyw6ykay1axghwziwqhwrlx2lxkty5pynmyxfyw7ykay18xggwzgwqhwrmx2nxkwy5pyniyx9yw1yk7y18xggwzhwqiwrpx2pxkxy5pynkyx9yw1yk8y19xgjwziwqhwrlx2mxkuy5pynkyxcyw3yk9y19xgjwzjwqhwrkx2kxkty5pynkyxdyw3yk7y17xggwzhwqhwrmx2mxkvy5rynoyxfyw5yk8y16xgfwzhwqhwrnx2nxkty5nynjyxbyw3yk9y18xgiwziwqiwrmx2mxksy5mynhyxcyw6ykdy1bxgiwzfwqewrjx2kxkty5qynmyxgyw9ykdy1cxgiwzgwqdwrix2jxkty5pynkyxbyw4ykay1bxglwzjwqhwrjx2jxkry5nynjyxdyw5ykcy1dxgnwzlwqiwrjx2gxkny5kyniyxfyw9ykfy1exgnwzmwqiwrkx2gxkny5iyngyxcyw7ykey1dxgkwzjwqiwrmx2lxkqy5lyniyxcyw6ykey1fxgmwzjwqjwrmx2lxkqy5jyneyx7yw3ykcy1fxgqwznwqkwrmx2ixkpy5iyndyx8yw4ykdy1fxgowzmwqjwrjx2ixkpy5mynjyxeyw6ykdy1dxgmwzlwqjwrlx2ixkqy5lynhyx9yw3yk9y1bxglwzlwqlwrnx2lxkqy5jynfyxayw5ykcy1dxgnwzlwqiwrkx2hxkpy5iynhyxcyw9ykhy1gxgnwzkwqgwrix2fxkoy5jyngyxbyw7ykey1gxgmwzjwqgwrhx2hxkoy5lyniyxdyw7ykgy1hxgowzmwqhwrix2fxkly5gynfyxayw6ykey1ixgswzqwqlwrjx2dxkiy5dynbyx9yw8ykhy1ixgqwzowqjwrjx2fxkky5fyneyxcywaykjy1jxgpwzmwqjwrjx2hxkmy5gyncyx6yw4ykey1ixgqwzowqlwrlx2ixkny5fynayx7yw4ykey1kxgtwzqwqjwrix2dxkky5fyneyxayw9ykhy1lxgtwzpwqkwrhx2dxkjy5eyneyxayw7ykey1hxgqwzpwqkwrkx2gxkky5gyneyxcyw8ykgy1hxgrwznwqlwrlx2fxkky5dynbyx9yw8ykhy1lxgswzqwqlwrkx2exkjy5bynayx7yw9ykjy1mxgtwznwqhwrhx2dxkjy5fyneyxcywbykmy1nxguwznwqhwrgx2cxkky5fyndyx8yw6ykhy1lxgwwzrwqlwrjx2cxkhy5bynayx8yw6ykiy1mxgxwzuwqmwrhx2axkdy59ynbyxbywcykmy1pxgwwzswqmwrix2bxkfy59yn8yx9yw8ykjy1mxguwzqwqkwrlx2exkiy5byn9yx7yw7ykjy1oxgvwzrwqlwrjx2exkhy5ayn7yx5yw6ykky1oxgzwzuwqnwrix2bxkfy59yn7yx5yw5ykjy1oxgwwzswqlwrhx2axkfy5byncyxaywaykky1nxgvwzrwqkwrix2cxkgy5bynayx8yw7ykhy1lxgvwzswqmwrkx2dxkfy58yn7yx6yw8ykjy1oxgwwzswqkwrgx29xkey58yn8yxbywdykqy1sxgywzrwqiwrfx28xkcy59yn8yx9ywaykny1qxgywzrwqjwrfx28xkdy59yn8yx9yw9ykny1sxh0wzvwqlwrhx27xkay54yn6yx8ywaykoy1txh3wzzwqpwrix26xk8y52yn3yx5yw9ykpy1txh0wzwwqnwrix29xkay54yn5yx7ywcykqy1uxh0wzuwqnwrix2bxkdy57yn4yx3yw7ykly1sxh2wzxwqpwrjx2cxkdy55yn3yx1yw5ykly1sxh4wzywqnwrhx27xkay56yn6yx7ywaykpy1vxh2wzxwqnwrhx27xkay56yn7yx8yw9ykly1qxgzwzvwqnwrjx2axkcy55yn6yx7ywaykmy1qxgzwzvwqnwrjx29xkay53yn4yx7ywbykqy1vxh2wzwwqmwrhx28xk9y52yn3yx6ywaykry1vxh1wztwqjwrex26xkay54yn6yx9ywcyksy1xxh3wzvwqjwrcx25xk9y55yn5yx7ywaykpy1vxh5wzzwqowrfx25xk6y50yn2yx4yw9ykpy1wxh6x00wqpwrex22xk3y4xyn1yx8ywfykvy1zxh6wzzwqnwrfx24xk5y4yyn1yx6ywcykry1xxh4wzywqnwrix27xk7y50yn0yx2yw8ykqy1yxh6wzzwqpwrhx25xk5y4zymzyx2yw9yksy20xhax03wqqwrgx24xk4y4yyn0yx2yw9ykqy1yxh6x01wqowrgx24xk5y4zyn2yx6ywbykry1xxh6wzzwqowrhx25xk7y50yn2yx5yw9ykqy1xxh5x00wqrwrix27xk6y4zymyyx3yw9ykry1yxh6wzzwqowrex24xk4y4yyn0yx7yweykxy23xh8wzzwqlwrcx22xk5y50yn2yx8ywcykuy20xh8x00wqmwrdx23xk4y4zyn1yx5ywbyksy21xh9x02wqqwrex21xjzy4vymyyx5ywdykwy24xhdx05wqswrgx20xjzy4tymwyx3yweykvy23xh9x02wqpwrgx22xk1y4vymwyx3ywdykxy23xhax01wqowrfx24xk4y4wymxyx1ywaykuy23xhbx04wqrwrhx23xk3y4vymvyx0yw7yksy22xhcx05wqpwrex1zxk0y4uymxyx4ywdykwy24xhdx04wqpwrex1zxk0y4vymzyx6ywcykty21xh9x02wqqwrhx22xk1y4uymxyx3ywbykty21xh9x02wqqwrhx21xjzy4rymuyx3ywdykzy26xhdx04wqqwrex1zxjzy4symvyx2yweykyy26xhdx02wqmwrcx1yxjzy4uymwyx3yweykyy26xhex04wqowrbx1yxjyy4tymxyx2ywcykwy27xhgx08wqswrfx1zxjwy4qymtyx1ywbykvy26xhgx08wqswrex1xxjuy4oymsyx3ywfyl1y29xhfx07wqqwrfx1zxjwy4qymuyx3yweykzy26xhex05wqrwrgx21xk0y4symtywzywaykwy26xhfx07wqswrfx1zxjwy4pymsywzywcykzy2axhjx0awqswrex1xxjwy4pymuyx2ywdykyy27xhgx07wqrwrex1xxjwy4qymvyx3yweykyy26xhex06wqqwrfx1yxjxy4qymtyx2yweykyy28xhfx07wqswrgx20xjwy4pymsyx0ywdykzy29xhhx06wqpwrcx1vxjuy4nymsyx2ywgyl4y2dxhjx06wqnwrax1txjuy4pymvyx4ywgyl1y2cxhix08wqqwrbx1vxjty4pymsyx2ywcykzy2axhkx0awqtwrdx1txjpy4hymoyx0ywfyl4y2exhnx0dwquwrex1uxjoy4iymoyx0ywgyl4y2dxhkx09wqtwrdx1wxjsy4jymoywyyweyl2y2cxhkx09wqswrex1xxjty4kymoywwywbyl0y2dxhnx0dwquwrfx1xxjty4lymoywwywaykyy2dxhmx0dwqtwrdx1txjqy4jympywzyweyl2y2cxhmx0bwqtwrcx1uxjqy4lymsyx2ywfyl1y2bxhix0awqtwrfx1xxjsy4mymqyx0yweyl0y2axhjx09wqtwrdx1vxjqy4hymmywzywgyl6y2gxhox0bwqrwrbx1txjpy4jympyx1ywiyl7y2hxhnx09wqpwr9x1rxjqy4kymqyx1ywgyl5y2gxhox0bwqrwrax1qxjoy4iymnyx0ywfyl4y2ixhrx0gwqvwrdx1rxjmy4fymmywzywfyl5y2hxhrx0fwqvwrbx1rxjky4dymkywyywhyl8y2kxhqx0dwquwrdx1sxjmy4fymmywyywgyl6y2ixhpx0ewquwrdx1vxjqy4hymmywwywcyl2y2hxhqx0fwqwwrdx1rxjmy4eymiywvywdyl5y2jxhux0hwqwwrdx1qxjly4eymlywzywgyl6y2hxhqx0ewquwrdx1rxjmy4gymnywzywfyl4y2fxhox0dwquwrdx1txjmy4eymjywxyweyl5y2ixhqx0fwqvwrex1txjmy4fymjywxywgyl6y2jxhrx0ewqswr9x1pxjly4eymkywyywgylay2lxhtx0dwqrwr8x1nxjky4eymnyx0ywgyl8y2lxhtx0fwqtwrax1pxjky4eymmywzywfyl6y2jxhux0hwqxwrbx1mxjgy47ymgywwywhylay2nxhwx0jwqxwrcx1nxjfy48ymhywxywkylcy2nxhux0gwquwrbx1qxjjy4bymiywwywgylay2mxhux0gwquwrbx1qxjjy4aymfywtyweyl7y2oxhxx0kwqxwrcx1pxjjy4bymgywwyweyl8y2oxhxx0kwqxwrax1mxjfy4aymhywxywgylay2nxhwx0iwqwwrbx1mxjgy49ymjywzywhyl9y2lxhvx0hwqxwrdx1qxjjy4bymiywyywhyl8y2mxhux0hwqxwrcx1nxjgy46ymeywuywiylcy2rxhyx0jwqvwr9x1mxjfy47ymhywxywkyley2sxhxx0iwqtwr8x1lxjgy4aymiywyywiylby2qxhyx0kwqvwr8x1lxjdy46ymeywuywgylay2qxi0x0owr0wrcx1mxjcy44ymcywvywiyldy2rxi0x0mwqywrbx1kxjcy44ymcywuywiyley2sxhzx0kwqxwrax1mxjdy45ymdywuywgylby2rxi0x0kwqxwrbx1oxjhy48ymeywuyweylay2qxi0x0mwqywrbx1kxjcy44ymbywsywfylby2sxi2x0owqzwrax1jxjby43ymdywwywjyldy2sxhzx0kwqxwr9x1lxjdy46ymgywxywjylcy2qxhxx0kwqwwrax1mxjdy43ymbywtywgyldy2sxi0x0nwqxwrbx1lxjby43ymcywuywjylgy2wxi2x0lwqvwr6x1hxjay44ymdywwywkylhy2xxi3x0mwqvwr6x1gxj8y43ymdywwywiylfy2vxi4x0pwqywr9x1hxjay42ymdywwywjyley2vxi4x0rwr1wrax1hxj5y3xym8ywsywiylhy2yxi6x0rwr2wrbx1hxj6y3xym7ywsywlyljy2yxi4x0owqzwrax1kxjay42ymbywtywiylgy2wxi5x0owqzwr9x1kxjby40ym7ywpywdyldy2wxi7x0swr2wrbx1jxj9y40ym8ywsywgylfy2xxi6x0rwr0wr8x1hxj8y40ymbywvywjylgy2vxi4x0pwqzwr9x1hxj7y40ymaywuywiylfy2uxi2x0owqzwrbx1kxj9y42ymaywvywjylhy2wxi3x0owqzwr8x1hxj6y3xym8ywsywjyljy31xi7x0qwqwwr6x1exj4y3xym8ywtywmylly31xi8x0pwqvwr5x1dxj5y40ymcywvywmyljy30xi8x0swqywr6x1dxj2y3vym5ywqywiylhy30xibx0vwr2wrax1exj1y3sym3ywrywkylly33xibx0twr1wr8x1exj2y3tym5ywsywlylly33xibx0swqzwr7x1fxj3y3vym4ywoywhyliy31xiax0uwr1wrax1gxj6y3xym5ywqywhyliy31xibx0wwr3wr8x1exj1y3uym4ywpywhyljy33xidx0wwr2wr9x1dxj0y3tym3ywsywkylky31xiax0twr1wr9x1fxj4y3wym7ywuywlylly30xi9x0swr0wrax1gxj3y3uym2ywpywiyljy32xibx0uwr2wr9x1fxj3y3tym2ywpywlylny36xidx0twqywr5x1bxj2y3vym6ywuywmyloy36xiex0twqzwr4x1axizy3uym6ywrywjylky34xidx0wwr2wr7x1cxj0y3sym5ywsywlylmy34xiex0xwr4wr8x1axixy3oym0ywqywmyloy37xigx0xwr3wr8x1bxixy3nylyywpywmyloy37xifx0vwr0wr7x1cxj1y3sym2ywrywkyloy36xifx0wwr1wr7x1cxj0y3qym0ywlywgylky36xihx10wr4wr9x1bxixy3oylyywnywiylny37xihx0ywr2wr6x1axiwy3qym3ywsywmyloy36xifx0wwr2wr7x1bxixy3pym1ywpywjylly34xidx0w";
+  var LUNAR_B36 = "0084iatao01g209u02w509v54eitan018r09u023f09v447quao012i09u028p09v24lutao01g209u65d1tao027909u021709u542zuao00j109u012j09v2295tao02p509v75uauao02vm09u02lh09u5571tao021i09u00ja09u44aduap01ck09u02w909v261etao02vm09u62litan010r09u021j09v53p2uao028q09v01ck09u32x5uao01ft09u74gjuao023709u010r09u621nuao023x09v012i09u45eduap02as09u028909u258ztao023909u746ltao011209u023x09v54a2uao014i09u02p109v35sauao02mi09u8239tan023b09v011y09u6245tao025109v01ci09u42w5tao02w509v018q09t32hjtao023f09v747utao012i09u029509v54lutao028i09u027909u44ejtao021709u842ztao00j109u012l09v6295uao02p509v02oi09u45r9tao02lh09ua571tao021i09u00ja09u614ltao01cl09v02w909v561etao02vm09u02li09u321itan021j09v8446tao00nu09u01cl09v54i1tao01ft09u01ar09u446jtao010r09u021n09v247utao012i09u75edtap02as09u028909u558ztao023909u010t09u423xtao024509v94a2tao015e09u02p109v65sauao02mi09u02hh09u446mtao011y09u024509v24aatao01ci09u62w5tao01et09u018r09u52hjtao02i309v012209u3252tao029509vb4lutao028i09u027909u656zuao021709u00x709u5123tao014d09v029609v25eatao02oi09u75r9tao02lh09u021h09u5431uao00xi09u014l09v32p6uao02x509v861etao02vm09u02li09u621iuan021j09v011y09u41cluao01g509v01ft09u32vntao01ar09u746jtao010r09u021n09v547utao012i09u029109v44lmtao028a09u8591tao023909u010t09u623xtao024509v014a09u42attao02p109v02mi09u35n9tao02hi09u74zytao011y09u024509v54aauao01ci09u02w509v42tmtan01aj09u82hjtao00x709u012309v6252uao029609v01g209u44kltao028509u022z09u242jtao00x70";
+  var LUNAR_ANCHOR = 2415051; // 1900 正月初一的儒略日序数
+  var B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+
+  function b36val(ch) { return B36.indexOf(ch); }
+
+  // 节气：每年 12 个“节”，首个为绝对分钟值，之后为差分（3 位 base36）
+  var JIE_NAMES = ['小寒', '立春', '惊蛰', '清明', '立夏', '芒种', '小暑', '立秋', '白露', '寒露', '立冬', '大雪'];
+  var JIE_ZHI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]; // 对应月支：丑寅卯…
+
+  var JIE = (function () {
+    var out = [], i = 0, p = 0;
+    // 首值：读到非 3 位为止（正数，最长 8 位）
+    var firstLen = TERMS_B36.length - 3 * ((TERMS_B36.length - 8) / 3);
+    // 更稳妥：首段直到后续长度吻合；此处首值固定为 11 位内，用解析法
+    var s = TERMS_B36;
+    // 从头读连续数字作为首值
+    var j = 0;
+    while (j < s.length && s.charCodeAt(j) <= 57) j++;
+    var first = parseInt(s.slice(0, j), 10);
+    out.push(first); p = first; i = j;
+    while (i < s.length) {
+      var d = b36val(s[i]) * 1296 + b36val(s[i + 1]) * 36 + b36val(s[i + 2]);
+      p += d; out.push(p); i += 3;
+    }
+    var arr = [];
+    for (var k = 0; k < out.length; k++) {
+      var year = 1900 + Math.floor(k / 12), idx = k % 12;
+      arr.push({ t: out[k], year: year, idx: idx, name: JIE_NAMES[idx], zhi: JIE_ZHI[idx] });
+    }
+    return arr;
+  })();
+
+  /* ---------------- 2. 时间工具 ---------------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // 公历日期 → 儒略日序数（整数，用于日柱与农历换算）
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4)
+      - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function fromJdn(n) {
+    var a = n + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4);
+    var d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153);
+    return {
+      d: e - Math.floor((153 * m + 2) / 5) + 1,
+      m: m + 3 - 12 * Math.floor(m / 10),
+      y: 100 * b + d - 4800 + Math.floor(m / 10)
+    };
+  }
+
+  // 常规公历（北京时）→ 分钟数（相对 1970-01-01 00:00 +08）
+  function toMin(y, m, d, h, mi) {
+    return Math.floor(Date.UTC(y, m - 1, d, h, mi) / 60000);
+  }
+  function fromMin(t) {
+    var dt = new Date(t * 60000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), h: dt.getUTCHours(), mi: dt.getUTCMinutes() };
+  }
+
+  // 均时差（分钟）
+  function eqTime(y, m, d) {
+    var start = Date.UTC(y, 0, 1), cur = Date.UTC(y, m - 1, d);
+    var N = Math.floor((cur - start) / 86400000) + 1;
+    var B = 2 * Math.PI * (N - 81) / 364;
+    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  }
+
+  /* ---------------- 3. 农历 ---------------- */
+  var LUNAR_YEARS = (function () {
+    var arr = [], start = LUNAR_ANCHOR;
+    for (var y = 0; y < 201; y++) {
+      var seg = LUNAR_B36.substr(y * 7, 7);
+      var delta = b36val(seg[0]) * 36 + b36val(seg[1]);
+      start += delta;
+      var leap = b36val(seg[2]);
+      var mask = b36val(seg[3]) * 1296 + b36val(seg[4]) * 36 + b36val(seg[5]);
+      var leapLen = leap ? b36val(seg[6]) : 0;
+      var months = [], i = 0;
+      for (var m = 1; m <= 12; m++) {
+        months.push({ m: m, leap: false, days: (mask >> i) & 1 ? 30 : 29 }); i++;
+        if (leap === m) { months.push({ m: m, leap: true, days: leapLen }); i++; }
+      }
+      var total = months.reduce(function (s, x) { return s + x.days; }, 0);
+      arr.push({ y: 1900 + y, leap: leap, months: months, start: start, len: total });
+    }
+    return arr;
+  })();
+
+  function lunarYearOf(dn) {
+    for (var i = LUNAR_YEARS.length - 1; i >= 0; i--) {
+      if (dn >= LUNAR_YEARS[i].start) return LUNAR_YEARS[i];
+    }
+    return LUNAR_YEARS[0];
+  }
+
+  var MONTH_CN = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
+  var DAY_CN = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+    '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+
+  // 公历 → 农历
+  function solarToLunar(y, m, d) {
+    var dn = jdn(y, m, d), ly = lunarYearOf(dn), off = dn - ly.start, acc = 0, res = null;
+    for (var i = 0; i < ly.months.length; i++) {
+      var mo = ly.months[i];
+      if (off < acc + mo.days) { res = { y: ly.y, m: mo.m, d: off - acc + 1, leap: mo.leap }; break; }
+      acc += mo.days;
+    }
+    if (!res) { var last = ly.months[ly.months.length - 1]; res = { y: ly.y, m: last.m, d: last.days, leap: last.leap }; }
+    return res;
+  }
+
+  // 农历 → 公历
+  function lunarToSolar(y, m, d, isLeap) {
+    var ly = LUNAR_YEARS[y - 1900];
+    if (!ly) return null;
+    var acc = 0;
+    for (var i = 0; i < ly.months.length; i++) {
+      var mo = ly.months[i];
+      if (mo.m === m && !!mo.leap === !!isLeap) {
+        if (d > mo.days) return null;
+        return fromJdn(ly.start + acc + d - 1);
+      }
+      acc += mo.days;
+    }
+    return null;
+  }
+
+  function lunarDayName(d) { return DAY_CN[d - 1] || ('初' + d); }
+  function lunarMonthName(m, leap) { return (leap ? '闰' : '') + MONTH_CN[m - 1] + '月'; }
+  function lunarText(l) { return (l.leap ? '闰' : '') + MONTH_CN[l.m - 1] + '月' + lunarDayName(l.d); }
+
+  /* ---------------- 4. 干支与十神 ---------------- */
+  function ganzhiByIndex(i) { return GAN[i % 10] + ZHI[i % 12]; }
+  function gzIndex(g, z) {
+    for (var i = 0; i < 60; i++) if (i % 10 === GAN.indexOf(g) && i % 12 === ZHI.indexOf(z)) return i;
+    return 0;
+  }
+  function nayinOf(g, z) { return NAYIN[Math.floor(gzIndex(g, z) / 2)]; }
+
+  function shiShen(dayGan, other) {
+    var dg = GAN.indexOf(dayGan), og = GAN.indexOf(other);
+    var dw = GAN_WX[dg], ow = GAN_WX[og];
+    var sameYY = GAN_YIN_YANG[dg] === GAN_YIN_YANG[og];
+    if (dw === ow) return sameYY ? '比肩' : '劫财';
+    if (WX_SHENG[dw] === ow) return sameYY ? '食神' : '伤官';
+    if (WX_KE[dw] === ow) return sameYY ? '偏财' : '正财';
+    if (WX_KE[ow] === dw) return sameYY ? '七杀' : '正官';
+    if (WX_SHENG[ow] === dw) return sameYY ? '偏印' : '正印';
+    return '';
+  }
+
+  function changSheng(gan, zhi) {
+    var start = CS_START[gan], zi = ZHI.indexOf(zhi);
+    var step = GAN_YIN_YANG[GAN.indexOf(gan)] === 1 ? (zi - start + 12) % 12 : (start - zi + 12) % 12;
+    return CHANG_SHENG[step];
+  }
+
+  function kongWang(g, z) {
+    var i = gzIndex(g, z), xunStartZhi = (i - i % 10) % 12;
+    var a = (xunStartZhi + 10) % 12, b = (xunStartZhi + 11) % 12;
+    return ZHI[a] + ZHI[b];
+  }
+
+  /* ---------------- 5. 节令查找 ---------------- */
+  function findJie(t) { // 返回不晚于 t 的最后一个节
+    var lo = 0, hi = JIE.length - 1, ans = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (JIE[mid].t <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return ans;
+  }
+
+  /* ---------------- 6. 排盘主函数 ---------------- */
+  function buildChart(input) {
+    var y = input.y, m = input.m, d = input.d, h = input.h, mi = input.mi || 0;
+    var gender = input.gender === '女' ? '女' : '男';
+
+    // 农历转公历
+    if (input.calendar === 'lunar') {
+      var s = lunarToSolar(y, m, d, input.leap);
+      if (!s) return { error: '农历日期不存在，请检查是否填了不存在的闰月或日期' };
+      y = s.y; m = s.m; d = s.d;
+    }
+
+    var lon = (typeof input.lon === 'number') ? input.lon : 120;
+    var useTST = input.useTST !== false;
+
+    var baseMin = toMin(y, m, d, h, mi);
+    var lonOffset = (lon - 120) * 4;
+    var eot = eqTime(y, m, d);
+    var tstOffset = useTST ? lonOffset + eot : 0;
+    var chartMin = baseMin + Math.round(tstOffset);
+    var ct = fromMin(chartMin);
+
+    // 年柱：以立春为界
+    var liChun = null, nextLiChun = null;
+    for (var i = 0; i < JIE.length; i++) {
+      if (JIE[i].name === '立春') {
+        if (JIE[i].year === ct.y) liChun = JIE[i];
+        if (JIE[i].year === ct.y + 1) { nextLiChun = JIE[i]; break; }
+      }
+    }
+    var yearForPillar = chartMin < liChun.t ? ct.y - 1 : ct.y;
+    var yearGZIndex = ((yearForPillar - 4) % 60 + 60) % 60;
+    var yearGan = GAN[yearGZIndex % 10], yearZhi = ZHI[yearGZIndex % 12];
+
+    // 月柱：以节为界
+    var ji = findJie(chartMin);
+    var jie = JIE[ji];
+    var monthZhiIdx = jie.zhi;
+    var monthOffset = (monthZhiIdx - 2 + 12) % 12;       // 寅 = 0
+    var yGanIdx = GAN.indexOf(yearGan);
+    var monthGan = GAN[((yGanIdx % 5) * 2 + 2 + monthOffset) % 10];
+    var monthZhi = ZHI[monthZhiIdx];
+
+    // 日柱
+    var ziRule = input.ziRule === '0' ? '0' : '23'; // 23=子初换日（默认） 0=子正换日
+    var baseDayNum = jdn(ct.y, ct.m, ct.d);
+    var dayNum = baseDayNum;
+    if (ziRule === '23' && ct.h >= 23) dayNum += 1;
+    var dayGZIndex = ((dayNum + 49) % 60 + 60) % 60;
+    var dayGan = GAN[dayGZIndex % 10], dayZhi = ZHI[dayGZIndex % 12];
+
+    // 时柱（晚子时用次日日干起时，两种换日法一致）
+    var hourZhiIdx = Math.floor(((ct.h + 1) % 24) / 2);
+    var hourZhi = ZHI[hourZhiIdx];
+    var hourBaseGan = dayGan;
+    if (ct.h >= 23) {
+      var nextIdx = ((baseDayNum + 1 + 49) % 60 + 60) % 60;
+      hourBaseGan = GAN[nextIdx % 10];
+    }
+    var hourGan = GAN[((GAN.indexOf(hourBaseGan) % 5) * 2 + hourZhiIdx) % 10];
+
+    var pillarsRaw = [
+      { name: '年柱', gan: yearGan, zhi: yearZhi, tag: '祖上 · 童年' },
+      { name: '月柱', gan: monthGan, zhi: monthZhi, tag: '父母 · 事业' },
+      { name: '日柱', gan: dayGan, zhi: dayZhi, tag: '自身 · 配偶' },
+      { name: '时柱', gan: hourGan, zhi: hourZhi, tag: '子女 · 晚年' }
+    ];
+
+    var pillars = pillarsRaw.map(function (p) {
+      var hide = ZHI_HIDE[p.zhi];
+      var ws = HIDE_W[hide.length];
+      return {
+        name: p.name, tag: p.tag, gan: p.gan, zhi: p.zhi, gz: p.gan + p.zhi,
+        ganSS: p.name === '日柱' ? '日主' : shiShen(dayGan, p.gan),
+        hide: hide.map(function (g, k) { return { gan: g, ss: shiShen(dayGan, g), w: ws[k] }; }),
+        nayin: nayinOf(p.gan, p.zhi),
+        cs: changSheng(dayGan, p.zhi),
+        zizuo: changSheng(p.gan, p.zhi),
+        kong: kongWang(p.gan, p.zhi),
+        ganWx: GAN_WX[GAN.indexOf(p.gan)],
+        zhiWx: ZHI_WX[ZHI.indexOf(p.zhi)]
+      };
+    });
+
+    /* ---- 五行力量 ---- */
+    var STEM_W = [0.85, 1.15, 1.0, 0.85];
+    var BRANCH_W = [0.9, 1.9, 1.25, 0.9];
+    var score = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+    pillars.forEach(function (p, k) {
+      score[GAN_WX[GAN.indexOf(p.gan)]] += STEM_W[k];
+      var hide = ZHI_HIDE[p.zhi], ws = HIDE_W[hide.length];
+      hide.forEach(function (g, j) {
+        score[GAN_WX[GAN.indexOf(g)]] += BRANCH_W[k] * ws[j];
+      });
+    });
+    var totalScore = 0;
+    for (var w in score) totalScore += score[w];
+    var pct = {};
+    for (var w2 in score) pct[w2] = score[w2] / totalScore;
+
+    var dw = GAN_WX[GAN.indexOf(dayGan)];
+    var sameWx = dw;
+    var sealWx = null;
+    for (var k in WX_SHENG) if (WX_SHENG[k] === dw) sealWx = k; // 生我
+    var support = score[sameWx] + score[sealWx];
+    var supportRatio = support / totalScore;
+
+    // 月令加权校正
+    var monthWx = ZHI_WX[monthZhiIdx];
+    if (monthWx === sameWx || monthWx === sealWx) supportRatio += 0.045; else supportRatio -= 0.03;
+    supportRatio = Math.max(0.02, Math.min(0.98, supportRatio));
+
+    var level, levelDesc;
+    if (supportRatio >= 0.62) { level = '极旺'; levelDesc = '日主气势很足，主观能动性强，宜泄宜克。'; }
+    else if (supportRatio >= 0.50) { level = '偏旺'; levelDesc = '日主有力，能担财官，宜适当泄秀或任事。'; }
+    else if (supportRatio >= 0.42) { level = '中和'; levelDesc = '日主不弱不强，五行相对均衡，随运而变。'; }
+    else if (supportRatio >= 0.30) { level = '偏弱'; levelDesc = '日主根气不足，宜得生扶，忌再耗泄。'; }
+    else { level = '极弱'; levelDesc = '日主孤立少助，宜印比生扶，忌财官重压。'; }
+
+    // 喜用
+    var xi = [], ji = [];
+    if (supportRatio >= 0.50) {
+      xi = [WX_SHENG[dw], WX_KE[dw], WX_KE[sealWx] === dw ? null : null].filter(Boolean);
+      xi = [WX_SHENG[dw], WX_KE[dw]];
+      if (WX_KE[WX_KE[dw]] !== undefined) xi.push(WX_KE[WX_KE[dw]]); // 克我者（官杀）
+      ji = [dw, sealWx];
+    } else {
+      xi = [sealWx, dw];
+      ji = [WX_SHENG[dw], WX_KE[dw]];
+    }
+    // 调候补充
+    var tiaohou = null;
+    if (monthZhiIdx === 0 || monthZhiIdx === 11 || monthZhiIdx === 1) tiaohou = '冬月生人，喜见火暖局';
+    if (monthZhiIdx === 5 || monthZhiIdx === 6 || monthZhiIdx === 4) tiaohou = '夏月生人，喜见水润局';
+
+    /* ---- 格局 ---- */
+    var monthHide = ZHI_HIDE[monthZhi];
+    var visible = [yearGan, monthGan, hourGan];
+    var pattern = { name: '', note: '' };
+    var mainQi = monthHide[0];
+    var mainSS = shiShen(dayGan, mainQi);
+    var tou = visible.indexOf(mainQi) >= 0;
+    if (mainSS === '比肩' || mainSS === '劫财') {
+      pattern.name = mainSS === '比肩' ? '建禄格' : '月劫格';
+    } else {
+      pattern.name = mainSS + '格';
+    }
+    pattern.note = tou ? '月令本气透干，格局清纯，力量集中。' : '月令本气未透，格局取象偏弱，需运助方显。';
+    if (!tou) {
+      for (var q = 1; q < monthHide.length; q++) {
+        if (visible.indexOf(monthHide[q]) >= 0) {
+          pattern.name = shiShen(dayGan, monthHide[q]) + '格';
+          pattern.note = '月令中余气透干，格局以透出者论。';
+          break;
+        }
+      }
+    }
+
+    /* ---- 十神统计 ---- */
+    var ssCount = {};
+    pillars.forEach(function (p) {
+      if (p.name !== '日柱') ssCount[p.ganSS] = (ssCount[p.ganSS] || 0) + 1;
+      p.hide.forEach(function (x) { ssCount[x.ss] = (ssCount[x.ss] || 0) + 0.6; });
+    });
+    var ssSorted = Object.keys(ssCount).sort(function (a, b) { return ssCount[b] - ssCount[a]; });
+
+    /* ---- 神煞 ---- */
+    var shensha = [];
+    function addSS(name, where, note) { shensha.push({ name: name, where: where, note: note || '' }); }
+    var TIANYI = { 甲: '丑未', 戊: '丑未', 庚: '丑未', 乙: '子申', 己: '子申', 丙: '亥酉', 丁: '亥酉', 壬: '巳卯', 癸: '巳卯', 辛: '午寅' };
+    var WENCHANG = { 甲: '巳', 乙: '午', 丙: '申', 戊: '申', 丁: '酉', 己: '酉', 庚: '亥', 辛: '子', 壬: '寅', 癸: '卯' };
+    var LUSHEN = { 甲: '寅', 乙: '卯', 丙: '巳', 戊: '巳', 丁: '午', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' };
+    var YANGREN = { 甲: '卯', 乙: '寅', 丙: '午', 戊: '午', 丁: '巳', 己: '巳', 庚: '酉', 辛: '申', 壬: '子', 癸: '亥' };
+    var JINYU = { 甲: '辰', 乙: '巳', 丙: '未', 丁: '申', 戊: '未', 己: '申', 庚: '戌', 辛: '亥', 壬: '丑', 癸: '寅' };
+    var GUOYIN = { 甲: '戌', 乙: '亥', 丙: '丑', 丁: '寅', 戊: '丑', 己: '寅', 庚: '辰', 辛: '巳', 壬: '未', 癸: '申' };
+    var TAOHUA = { 申: '酉', 子: '酉', 辰: '酉', 寅: '卯', 午: '卯', 戌: '卯', 巳: '午', 酉: '午', 丑: '午', 亥: '子', 卯: '子', 未: '子' };
+    var YIMA = { 申: '寅', 子: '寅', 辰: '寅', 寅: '申', 午: '申', 戌: '申', 巳: '亥', 酉: '亥', 丑: '亥', 亥: '巳', 卯: '巳', 未: '巳' };
+    var HUAGAI = { 申: '辰', 子: '辰', 辰: '辰', 寅: '戌', 午: '戌', 戌: '戌', 巳: '丑', 酉: '丑', 丑: '丑', 亥: '未', 卯: '未', 未: '未' };
+    var JIANGXING = { 申: '子', 子: '子', 辰: '子', 寅: '午', 午: '午', 戌: '午', 巳: '酉', 酉: '酉', 丑: '酉', 亥: '卯', 卯: '卯', 未: '卯' };
+    var HONGLUAN = { 子: '卯', 丑: '寅', 寅: '丑', 卯: '子', 辰: '亥', 巳: '戌', 午: '酉', 未: '申', 申: '未', 酉: '午', 戌: '巳', 亥: '辰' };
+    var GUCHEN = { 亥: '寅', 子: '寅', 丑: '寅', 寅: '巳', 卯: '巳', 辰: '巳', 巳: '申', 午: '申', 未: '申', 申: '亥', 酉: '亥', 戌: '亥' };
+    var GUASU = { 亥: '戌', 子: '戌', 丑: '戌', 寅: '丑', 卯: '丑', 辰: '丑', 巳: '辰', 午: '辰', 未: '辰', 申: '未', 酉: '未', 戌: '未' };
+    var YUEDE = { 寅: '丙', 午: '丙', 戌: '丙', 申: '壬', 子: '壬', 辰: '壬', 亥: '甲', 卯: '甲', 未: '甲', 巳: '庚', 酉: '庚', 丑: '庚' };
+
+    var zhis = pillars.map(function (p) { return p.zhi; });
+    var allGan = pillars.map(function (p) { return p.gan; });
+    function hits(map, key) {
+      var v = map[key]; if (!v) return [];
+      var out = [];
+      for (var i = 0; i < v.length; i++) if (zhis.indexOf(v[i]) >= 0) out.push(v[i]);
+      return out;
+    }
+    var ty = hits(TIANYI, dayGan); if (ty.length) addSS('天乙贵人', ty.join('、'), '逢凶化吉之星，主有贵人相助，遇难有人搭手。');
+    var wc = hits(WENCHANG, dayGan); if (wc.length) addSS('文昌贵人', wc.join('、'), '主聪颖好学，利考试文书、研究创作。');
+    var ls = hits(LUSHEN, dayGan); if (ls.length) addSS('禄神', ls.join('、'), '主衣食有靠，自身根基稳，宜自立谋生。');
+    var yr = hits(YANGREN, dayGan); if (yr.length) addSS('羊刃', yr.join('、'), '性刚果决，执行力强；过旺则易急躁冲动。');
+    var jy = hits(JINYU, dayGan); if (jy.length) addSS('金舆', jy.join('、'), '主车马宅第之利，生活品味佳。');
+    var gy = hits(GUOYIN, dayGan); if (gy.length) addSS('国印贵人', gy.join('、'), '主掌印掌权，利公职、管理、体制内发展。');
+    var th = TAOHUA[yearZhi]; if (zhis.indexOf(th) >= 0) addSS('桃花', th, '主异性缘与才艺，人缘好，宜守分寸。');
+    var ym = YIMA[yearZhi]; if (zhis.indexOf(ym) >= 0) addSS('驿马', ym, '主奔波变动、出行迁移，宜动中求财。');
+    var hg = HUAGAI[yearZhi]; if (zhis.indexOf(hg) >= 0) addSS('华盖', hg, '主孤高清雅，喜玄学艺术，宜专业深耕。');
+    var jx = JIANGXING[yearZhi]; if (zhis.indexOf(jx) >= 0) addSS('将星', jx, '主领导统御之才，能担责任。');
+    var hl = HONGLUAN[yearZhi]; if (zhis.indexOf(hl) >= 0) addSS('红鸾', hl, '主婚恋喜事，感情机会多。');
+    var tx = ZHI[(ZHI.indexOf(hl) + 6) % 12]; if (zhis.indexOf(tx) >= 0) addSS('天喜', tx, '主喜庆之事，人缘和顺。');
+    var gc = GUCHEN[yearZhi]; if (zhis.indexOf(gc) >= 0) addSS('孤辰', gc, '性喜独处，独立性强，注意人际经营。');
+    var gs = GUASU[yearZhi]; if (zhis.indexOf(gs) >= 0) addSS('寡宿', gs, '内心自守，重精神世界，宜主动表达。');
+    var yd = YUEDE[monthZhi]; if (yd && allGan.indexOf(yd) >= 0) addSS('月德贵人', yd, '主心地仁厚，逢难有解。');
+    if (/^(庚辰|庚戌|壬辰|戊戌)$/.test(dayGan + dayZhi)) addSS('魁罡', dayGan + dayZhi, '性格刚烈有魄力，喜掌权，忌受制。');
+    var kong = kongWang(dayGan, dayZhi);
+    if (kong.indexOf(yearZhi) >= 0 || kong.indexOf(monthZhi) >= 0 || kong.indexOf(dayZhi) >= 0 || kong.indexOf(hourZhi) >= 0) {
+      addSS('空亡', kong, '所落之宫位主“虚”，相关事项宜务实经营，不宜执念。');
+    }
+
+    /* ---- 大运 ---- */
+    var yangYear = GAN_YIN_YANG[yearGZIndex % 10] === 1;
+    var forward = (yangYear && gender === '男') || (!yangYear && gender === '女');
+    var nextJie = null, prevJie = null;
+    for (var j2 = 0; j2 < JIE.length; j2++) {
+      if (JIE[j2].t > chartMin) { nextJie = JIE[j2]; prevJie = JIE[j2 - 1]; break; }
+    }
+    var diffMin = forward ? (nextJie.t - chartMin) : (chartMin - prevJie.t);
+    var qiYearsFloat = diffMin / 4320; // 3 天 = 1 年
+    var qiYear = Math.floor(qiYearsFloat);
+    var qiMonth = Math.round((qiYearsFloat - qiYear) * 12);
+    if (qiMonth === 12) { qiYear += 1; qiMonth = 0; }
+    var qiDate = fromMin(chartMin + Math.round(qiYearsFloat * 365.2425 * 1440));
+
+    var mIdx = gzIndex(monthGan, monthZhi);
+    var dayunList = [];
+    for (var k2 = 1; k2 <= 10; k2++) {
+      var idx = forward ? (mIdx + k2) % 60 : ((mIdx - k2) % 60 + 60) % 60;
+      var g = GAN[idx % 10], z = ZHI[idx % 12];
+      var startAge = qiYearsFloat + (k2 - 1) * 10;
+      dayunList.push({
+        gz: g + z, gan: g, zhi: z, ss: shiShen(dayGan, g), zhiSS: shiShen(dayGan, ZHI_HIDE[z][0]),
+        startAge: startAge,
+        startYear: qiDate.y + (k2 - 1) * 10,
+        cs: changSheng(dayGan, z)
+      });
+    }
+
+    var currYear = new Date().getUTCFullYear();
+    var liuNian = [];
+    for (var yy = currYear - 2; yy <= currYear + 6; yy++) {
+      var lIdx = ((yy - 4) % 60 + 60) % 60;
+      var lg = GAN[lIdx % 10], lz = ZHI[lIdx % 12];
+      liuNian.push({ year: yy, gz: lg + lz, gan: lg, zhi: lz, ss: shiShen(dayGan, lg), zhiSS: shiShen(dayGan, ZHI_HIDE[lz][0]) });
+    }
+
+    var lunar = solarToLunar(y, m, d);
+
+    return {
+      ok: true,
+      input: { y: y, m: m, d: d, h: h, mi: mi, gender: gender, lon: lon, useTST: useTST },
+      solarText: y + '年' + m + '月' + d + '日 ' + pad2(h) + ':' + pad2(mi),
+      lunarText: '农历' + lunarText(lunar),
+      lunar: lunar,
+      chartTime: fromMin(chartMin),
+      tst: { offset: Math.round(tstOffset), lonOffset: Math.round(lonOffset), eot: Math.round(eot * 10) / 10 },
+      pillars: pillars,
+      dayMaster: { gan: dayGan, zhi: dayZhi, wx: dw, yy: GAN_YIN_YANG[GAN.indexOf(dayGan)] === 1 ? '阳' : '阴' },
+      wuxing: { score: score, pct: pct, total: totalScore },
+      strength: { ratio: supportRatio, level: level, desc: levelDesc, supportWx: [sameWx, sealWx] },
+      xiyong: { xi: xi, ji: ji, tiaohou: tiaohou },
+      pattern: pattern,
+      ssCount: ssCount,
+      ssSorted: ssSorted,
+      shensha: shensha,
+      dayun: { forward: forward, qi: { year: qiYear, month: qiMonth, date: qiDate, float: qiYearsFloat }, list: dayunList },
+      liunian: liuNian,
+      monthJie: { name: jie.name, year: jie.year },
+      kong: kong
+    };
+  }
+
+  root.WX_SHENG = WX_SHENG;
+  root.WX_KE = WX_KE;
+
+  root.BaziEngine = {
+    buildChart: buildChart,
+    shiShen: shiShen,
+    solarToLunar: solarToLunar,
+    lunarToSolar: lunarToSolar,
+    jdn: jdn,
+    _debug: { JIE: JIE, LUNAR_YEARS: LUNAR_YEARS }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* ============================================================
+   命理解读规则引擎
+   输入：BaziEngine.buildChart() 的命盘对象
+   输出：结构化解读段落（可被任意前端渲染）
+   原则：只做传统文化维度的倾向描述，不做吉凶断言、不涉医疗诊断
+   ============================================================ */
+(function (root) {
+  'use strict';
+
+  var GAN_PERSONA = {
+    甲: { img: '参天之木', text: '像一棵向上生长的乔木，重原则、讲章法，做事愿意打地基，也容易把责任往自己身上揽。', good: '有担当、格局大、能扛事', bad: '不易弯折，认死理时显得固执' },
+    乙: { img: '藤萝花草', text: '像藤蔓与花草，柔中带韧，善于借势与环境共生，人情往来上是天然的高手。', good: '灵活、耐性强、擅长协作', bad: '容易依附他人评价，决断时摇摆' },
+    丙: { img: '太阳之火', text: '像正午太阳，外放、热烈、藏不住情绪，喜欢把话说在明处，也愿意照亮别人。', good: '感染力强、坦荡、行动快', bad: '性急，来得快去得也快' },
+    丁: { img: '灯烛之火', text: '像一盏灯，光不外放却能照进细处，心思细腻，重感受，擅长在局部做到极致。', good: '专注、有温度、审美好', bad: '敏感，情绪内耗偏多' },
+    戊: { img: '城墙厚土', text: '像城墙与高山，稳、厚、能承重，是团队里那个“最后兜底”的人。', good: '可靠、包容、抗压强', bad: '变通慢，容易闷着不说' },
+    己: { img: '田园之土', text: '像耕过的田，务实、细致、愿意慢慢积累，对生活质地有要求。', good: '踏实、会经营、能容纳', bad: '顾虑多，容易自我消耗' },
+    庚: { img: '刀剑之金', text: '像未开刃的刀，直接、果决、讲义气，遇事喜欢快刀斩乱麻。', good: '执行力强、有魄力、讲义气', bad: '锋芒外露，容易伤人伤己' },
+    辛: { img: '珠玉之金', text: '像打磨过的珠玉，讲究、敏锐、有标准，对细节和体面格外在意。', good: '精致、判断准、有品味', bad: '挑剔，容易因小事不快' },
+    壬: { img: '江河之水', text: '像奔流的江河，视野开阔、思路活、爱自由，天生适合做“流动”的事。', good: '格局大、应变快、善整合', bad: '定性不足，容易浅尝辄止' },
+    癸: { img: '雨露之水', text: '像雨露与溪流，安静、敏锐、能渗入人心，直觉往往比逻辑先到。', good: '洞察强、细腻、有灵性', bad: '多思多虑，容易想太多' }
+  };
+
+  var LEVEL_TEXT = {
+    极旺: '日主气势很足，属于“自己做主”的类型。你不太需要别人推着走，但要注意用力过猛、听不进不同意见。',
+    偏旺: '日主有力，能担得起事，也扛得住压力。适合主动出击、承担责任，把能量用在具体目标上最划算。',
+    中和: '日主不强不弱，五行相对均衡，属于“随运而变”的命局。环境与选择对你的影响，往往大过先天设定。',
+    偏弱: '日主根气不算足，靠外部支持更能发挥。找到合适的平台、伙伴与节奏，比单打独斗更容易出成绩。',
+    极弱: '日主孤立少助，硬扛容易耗损。宜借力、宜合作、宜在自己擅长的窄领域深耕，不宜四面出击。'
+  };
+
+  var SS_CAREER = {
+    正官: '重规则、重名分，适合在体系内做事：管理、公职、法务、大企业、需要资质与信誉的行业。',
+    七杀: '抗压与攻坚能力强，适合竞争性强、需要开疆拓土的位置：创业、销售、工程、军警、竞技类。',
+    正财: '务实、会算账，适合经营与实业：财务、供应链、零售、制造、地产，靠稳定现金流积累。',
+    偏财: '嗅觉灵、敢下注，适合与人和钱打交道的领域：商务、投资、贸易、渠道、平台型生意。',
+    食神: '有创造力也懂享受，适合内容、餐饮、设计、教育、医疗健康这类“手艺+口碑”的路子。',
+    伤官: '才华外显、不服管，适合创意、表达、技术专精、自由职业，最忌被死规矩困住。',
+    正印: '重学识与资质，适合研究、教育、文化、行政、专业顾问，靠专业度建立壁垒。',
+    偏印: '思维偏门、悟性高，适合技术、玄学、心理、研发、冷门专精领域，越专越值钱。',
+    比肩: '自主性强，适合合伙或自立门户，靠个人品牌与人脉吃饭。',
+    劫财: '行动力强、敢拼，适合需要冲劲的岗位，但要注意合作中的利益分配。'
+  };
+
+  var WX_CAREER = {
+    木: '文教、出版、服装、医药、园艺、人力',
+    火: '能源、电子、传媒、餐饮、演艺、互联网',
+    土: '地产、建筑、农业、仓储、咨询、中介',
+    金: '金融、机械、法律、五金、汽车、精密制造',
+    水: '贸易、物流、旅游、信息、水产、流动性行业'
+  };
+
+  var WX_ORGAN = {
+    木: '肝胆、筋膜与情绪疏泄',
+    火: '心与小肠、睡眠与血液循环',
+    土: '脾胃与消化吸收',
+    金: '肺与大肠、呼吸道与皮肤',
+    水: '肾与膀胱、泌尿与内分泌'
+  };
+
+  var WX_TRAIT = {
+    木: '仁厚、有生长性，重情义与规划',
+    火: '热情、外显，重礼仪与表达',
+    土: '稳重、守信，重承诺与秩序',
+    金: '果断、有原则，重效率与分寸',
+    水: '灵活、善变通，重智慧与流动'
+  };
+
+  var SS_YUN = {
+    正官: '以“名分、责任、规则”为主题：容易被委以职务，也容易被要求承担。利签约、升迁、走正规流程，忌越界与硬碰。',
+    七杀: '以“压力、竞争、突破”为主题：事情推着人走，节奏快、对抗多。利攻坚、开拓、解决难题，忌冲动与硬扛。',
+    正财: '以“稳定收益、务实经营”为主题：适合把钱和精力投到看得见回报的地方。利正职收入、长期积累，忌投机。',
+    偏财: '以“机会、人脉、流动财”为主题：外出与合作的机会变多。利商务、渠道、副业，忌贪多与大额冒险。',
+    食神: '以“输出、享受、口碑”为主题：适合做产品、做内容、做服务，靠作品说话。利身心调养与长期主义。',
+    伤官: '以“表达、才华、破局”为主题：想法多、想改变现状。利创作、技术突破、换赛道，忌口舌与对抗权威。',
+    正印: '以“学习、资质、靠山”为主题：适合进修、考证、进入更稳的平台。利文书、名誉、贵人扶持。',
+    偏印: '以“思考、专精、转向”为主题：容易钻进去研究，也容易想太多。利技术深耕、冷门领域，忌过度内耗。',
+    比肩: '以“自立、同伴、分合”为主题：合作与竞争同时增多。利独立项目、结识同路人，忌与人争一时长短。',
+    劫财: '以“变动、投入、取舍”为主题：开销与机会都变多。利主动求变、开拓市场，忌合伙不清账。'
+  };
+
+  var LIUNIAN_TIP = {
+    正官: '规则与责任加身，适合把该办的手续、该定的名分落实。',
+    七杀: '外部压力偏大，宜守节奏、少硬碰，把难题拆小。',
+    正财: '收入与支出都偏实在，适合做预算与长期安排。',
+    偏财: '人情往来与机会增多，量力而行，别把运气当能力。',
+    食神: '适合输出与休整，作品、口碑、身体都值得投入。',
+    伤官: '想法多、易起争执，表达留三分余地，创意可大胆。',
+    正印: '适合学习、考证、找靠山，慢一点反而更稳。',
+    偏印: '容易想得多做得少，给自己设一个可交付的截止日。',
+    比肩: '同辈互动频繁，合作先小人后君子，把账算清。',
+    劫财: '变动与开销增加，重大支出留出缓冲，别替人担保。'
+  };
+
+  function pct(n) { return Math.round(n * 100) + '%'; }
+
+  /* 五行 → 十神大类 */
+  function catOf(dayWx, wx) {
+    if (wx === dayWx) return '比劫';
+    if (root.WX_SHENG[dayWx] === wx) return '食伤';
+    if (root.WX_KE[dayWx] === wx) return '财';
+    if (root.WX_KE[wx] === dayWx) return '官杀';
+    return '印';
+  }
+
+  var CAT_LABEL = { 比劫: '比劫（自我与同伴）', 食伤: '食伤（输出与才华）', 财: '财星（资源与结果）', 官杀: '官杀（责任与压力）', 印: '印星（支持与学识）' };
+
+  function buildReading(c) {
+    var dm = c.dayMaster, gan = dm.gan, wx = dm.wx;
+    var persona = GAN_PERSONA[gan];
+    var st = c.strength, lv = st.level;
+
+    /* 五行分类得分 */
+    var cat = { 比劫: 0, 食伤: 0, 财: 0, 官杀: 0, 印: 0 };
+    for (var w in c.wuxing.score) cat[catOf(wx, w)] += c.wuxing.score[w];
+    var catTotal = 0; for (var k in cat) catTotal += cat[k];
+    var catPct = {}; for (var k2 in cat) catPct[k2] = cat[k2] / catTotal;
+
+    var missing = [], strong = [];
+    for (var w2 in c.wuxing.pct) {
+      if (c.wuxing.pct[w2] < 0.08) missing.push(w2);
+      if (c.wuxing.pct[w2] > 0.3) strong.push(w2);
+    }
+
+    var sections = [];
+
+    /* ---------- 一、命局总览 ---------- */
+    var overview = [];
+    overview.push('日主' + gan + wx + '，生于' + c.monthJie.name + '之后（' + c.pillars[1].zhi + '月），命局判为「' + lv + '」。' + LEVEL_TEXT[lv]);
+    overview.push('格局取「' + c.pattern.name + '」：' + c.pattern.note);
+    var xy = '喜用倾向在 ' + c.xiyong.xi.join('、') + '；相对忌讳 ' + c.xiyong.ji.join('、') + '。';
+    if (c.xiyong.tiaohou) xy += c.xiyong.tiaohou + '。';
+    overview.push(xy + '这是从五行强弱推出来的「倾向」，不是命令——现实里的选择、平台与努力，权重同样很大。');
+
+    sections.push({
+      key: 'overview', title: '命局总览', lead: gan + wx + '日主 · ' + lv + ' · ' + c.pattern.name,
+      paras: overview,
+      stats: [
+        { k: '日主', v: gan + wx },
+        { k: '强弱', v: lv + ' ' + pct(st.ratio) },
+        { k: '格局', v: c.pattern.name },
+        { k: '喜用', v: c.xiyong.xi.join('·') }
+      ]
+    });
+
+    /* ---------- 二、性格 ---------- */
+    var per = [];
+    per.push('你的日主是' + gan + wx + '，意象为「' + persona.img + '」。' + persona.text);
+    per.push('优势在于' + persona.good + '；需要留意的是' + persona.bad + '。');
+    var guide = c.ssSorted[0];
+    if (guide) {
+      per.push('命局中「' + guide + '」的力量最突出，这会给你加一层底色：' + SS_PERSON[guide]);
+    }
+    if (missing.length) per.push('五行中' + missing.join('、') + '偏少，相关的特质（' + missing.map(function (x) { return WX_TRAIT[x]; }).join('；') + '）需要后天有意识补足。');
+    if (strong.length) per.push(strong.join('、') + '偏旺，这部分能量容易过载：用得好是长处，用过头就是执念。');
+
+    sections.push({ key: 'persona', title: '性格底色', lead: persona.img, paras: per });
+
+    /* ---------- 三、事业 ---------- */
+    var career = [];
+    var patternSS = c.pattern.name.replace('格', '');
+    if (SS_CAREER[patternSS]) career.push('从格局看，你的主线是「' + patternSS + '」：' + SS_CAREER[patternSS]);
+    var topSS = c.ssSorted.filter(function (s) { return s !== '比肩' && s !== '劫财'; })[0];
+    if (topSS && topSS !== patternSS && SS_CAREER[topSS]) career.push('盘中「' + topSS + '」同样不弱，' + SS_CAREER[topSS]);
+    career.push('适合的行业方向可参考喜用五行：' + c.xiyong.xi.map(function (x) { return x + '（' + WX_CAREER[x] + '）'; }).join('；') + '。方向比岗位更重要，具体还要看你的专业积累。');
+    var gs = catPct['官杀'], ss = catPct['食伤'];
+    if (gs > 0.22 && ss > 0.2) career.push('官杀与食伤都不弱：既能扛责任，也能出活，适合“专业 + 管理”双线发展。');
+    else if (gs > 0.28) career.push('官杀偏重：外部要求多、压力感强，适合在有明确规则的体系里借力，而不是硬顶。');
+    else if (ss > 0.28) career.push('食伤偏重：表达与创造力是你的武器，尽量选择能“用作品说话”的岗位。');
+    else if (catPct['财'] > 0.26) career.push('财星偏重：对结果和回报敏感，适合直接对经营指标负责的位置。');
+
+    sections.push({ key: 'career', title: '事业与格局', lead: c.pattern.name, paras: career });
+
+    /* ---------- 四、财富 ---------- */
+    var money = [];
+    var cai = catPct['财'], biz = catPct['比劫'];
+    if (cai >= 0.28) money.push('财星占 ' + pct(cai) + '，属于命局里较有分量的一块：对钱敏感、机会不少，但财多也考验“能不能守住”。');
+    else if (cai >= 0.16) money.push('财星占 ' + pct(cai) + '，属于中等偏稳：钱主要靠本职与长期积累，不太依赖爆发式机会。');
+    else money.push('财星占 ' + pct(cai) + '，偏轻：不是“没财”，而是财富更依赖能力变现与平台加持，靠专业度换议价权最稳。');
+    if (lv === '极旺' || lv === '偏旺') money.push('日主有力，能担财：敢投入、敢定价，适合主动谈条件、做增量。');
+    else if (lv === '中和') money.push('日主中和，财来财去都比较平：适合稳中求进，把收入结构做成“主业+长期积累”的两条腿。');
+    else money.push('日主偏弱，财多易耗：先把自己养厚（技能、现金流、身体），再谈扩张，别用杠杆换速度。');
+    if (biz > 0.3) money.push('比劫偏旺，合作与分账是绕不开的课题：合伙先立规矩，借贷担保要谨慎。');
+    money.push('理财上更适合「结构清晰、可复盘」的方式，而不是听消息下注。以上是性格与节奏层面的建议，不构成任何投资建议。');
+
+    sections.push({ key: 'wealth', title: '财富与资源', lead: '财星 ' + pct(cai), paras: money });
+
+    /* ---------- 五、感情 ---------- */
+    var love = [];
+    var spouseSS = c.pillars[2].hide[0].ss;
+    love.push('日支（夫妻宫）为「' + c.pillars[2].zhi + '」，藏干主气为「' + spouseSS + '」：' + SPOUSE_TEXT[spouseSS]);
+    if (c.input.gender === '男') {
+      love.push('男命以财星为妻星，你盘中财星占 ' + pct(cai) + '。' + (cai >= 0.2 ? '异性缘与选择都不缺，关键是分清“喜欢”和“合适”。' : '感情上偏向慢热与务实，遇到合适的人要有意识地把关系往前推。'));
+    } else {
+      love.push('女命以官杀为夫星，你盘中官杀占 ' + pct(gs) + '。' + (gs >= 0.2 ? '容易遇到有主见、有事业心的对象，也要留意对方是否过于强势。' : '对感情的标准偏精神层面，遇到愿意承担的人要给出明确回应。'));
+    }
+    var taohua = c.shensha.filter(function (s) { return s.name === '桃花' || s.name === '红鸾' || s.name === '天喜'; });
+    if (taohua.length) love.push('命带' + taohua.map(function (s) { return s.name; }).join('、') + '，人缘与吸引力是加分项，分寸感是长期关系的护城河。');
+    love.push('感情是双向经营，命盘只说明你的默认模式，不决定结果。');
+
+    sections.push({ key: 'love', title: '感情与婚姻', lead: '夫妻宫 ' + c.pillars[2].zhi + ' · ' + spouseSS, paras: love });
+
+    /* ---------- 六、健康 ---------- */
+    var health = [];
+    var weakWx = Object.keys(c.wuxing.pct).sort(function (a, b) { return c.wuxing.pct[a] - c.wuxing.pct[b]; }).slice(0, 2);
+    health.push('五行偏弱的是' + weakWx.join('、') + '，对应' + weakWx.map(function (x) { return WX_ORGAN[x]; }).join('、') + '，日常可以多留意这些方面的保养。');
+    if (strong.length) health.push(strong.join('、') + '偏旺，容易表现为' + strong.map(function (x) { return WX_ORGAN[x]; }).join('、') + '的“过度使用”，注意劳逸节奏。');
+    if (c.xiyong.tiaohou) health.push(c.xiyong.tiaohou.replace('喜见火暖局', '体质偏寒，宜温养、少生冷').replace('喜见水润局', '体质偏燥，宜滋润、少熬夜'));
+    health.push('以上仅为传统五行对应的养生提示，不能替代体检与医生诊断；有不适请及时就医。');
+
+    sections.push({ key: 'health', title: '身心与起居', lead: '相对偏少 ' + weakWx.join('·'), paras: health });
+
+    /* ---------- 七、大运 ---------- */
+    var nowYear = new Date().getUTCFullYear();
+    var nowAge = nowYear - c.input.y;
+    var cur = c.dayun.list.filter(function (d) { return nowAge >= d.startAge - 0.5; }).pop() || c.dayun.list[0];
+    var yun = [];
+    yun.push('你于' + c.dayun.qi.year + '岁' + (c.dayun.qi.month ? c.dayun.qi.month + '个月' : '') + '起运，' + (c.dayun.forward ? '顺行' : '逆行') + '排运。');
+    yun.push('当前走「' + cur.gz + '」运（约 ' + Math.round(cur.startAge) + '–' + Math.round(cur.startAge + 10) + ' 岁）：' + SS_YUN[cur.ss]);
+    yun.push('大运是十年的背景音，流年是具体的一年。背景顺时别飘，背景逆时别慌，节奏感比判断吉凶更有用。');
+
+    sections.push({ key: 'dayun', title: '大运走势', lead: cur.gz + '运 · ' + cur.ss, paras: yun });
+
+    /* ---------- 速览 ---------- */
+    var quick = [
+      gan + wx + '日主，' + lv + '，' + c.pattern.name,
+      '最突出十神：' + (c.ssSorted.slice(0, 2).join('、') || '—'),
+      '喜用五行：' + c.xiyong.xi.join('、'),
+      '当前大运：' + cur.gz + '（' + cur.ss + '）',
+      '值得留意：' + (missing.length ? '五行缺' + missing.join('、') : '五行不缺，重在流通')
+    ];
+
+    return {
+      quick: quick,
+      catPct: catPct,
+      sections: sections,
+      currentDayun: cur,
+      disclaimer: '本页内容依据传统子平命理规则生成，属于传统文化与自我认知的参考，不构成医疗、投资、法律或婚姻决策建议，也不对未来作确定性预测。'
+    };
+  }
+
+  var SS_PERSON = {
+    正官: '守规矩、在意评价，做事有分寸，也容易给自己加压。',
+    七杀: '要强、耐压，遇硬则硬，行动里带着一股不服输。',
+    正财: '务实、有计划，对钱和时间的账算得很清楚。',
+    偏财: '大方、会来事，对机会的嗅觉比多数人灵。',
+    食神: '温和、懂生活，做事讲究手感与体验。',
+    伤官: '聪明外露、点子多，不喜欢被安排。',
+    正印: '重学识、讲道理，习惯先想清楚再动。',
+    偏印: '直觉准、爱钻研，思维路径和别人不太一样。',
+    比肩: '自主、要面子，习惯自己扛。',
+    劫财: '冲劲足、讲义气，但也容易一时上头。'
+  };
+
+  var SPOUSE_TEXT = {
+    正官: '倾向找一个有责任感、社会评价稳定的伴侣，关系里重名分与承诺。',
+    七杀: '容易被有力量、有锋芒的人吸引，注意权力感与尊重感的平衡。',
+    正财: '重实际、重生活质感，伴侣多半务实顾家。',
+    偏财: '感情里重感觉与新鲜感，伴侣多外向、社交面广。',
+    食神: '喜欢舒服自在的相处，伴侣温和、有生活情趣。',
+    伤官: '欣赏有才华、有个性的人，也容易因嘴上不饶人起摩擦。',
+    正印: '看重对方的人品与学识，关系里需要被理解与照顾。',
+    偏印: '情感表达偏内敛，容易“心里翻江倒海，嘴上风平浪静”。',
+    比肩: '伴侣更像战友，平等、独立，各有一片天。',
+    劫财: '感情里容易投入过猛，注意边界与财务分寸。'
+  };
+
+  root.BaziReading = { build: buildReading, texts: { SS_YUN: SS_YUN, LIUNIAN_TIP: LIUNIAN_TIP, SS_CAREER: SS_CAREER, WX_CAREER: WX_CAREER } };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* ============================================================
+   页面逻辑
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CITIES = [
+    ['北京', 116.41], ['上海', 121.47], ['天津', 117.20], ['重庆', 106.55],
+    ['广州', 113.26], ['深圳', 114.06], ['东莞', 113.75], ['佛山', 113.12],
+    ['珠海', 113.58], ['汕头', 116.68], ['惠州', 114.41], ['中山', 113.39],
+    ['杭州', 120.15], ['宁波', 121.55], ['温州', 120.70], ['绍兴', 120.58],
+    ['嘉兴', 120.76], ['金华', 119.65], ['台州', 121.42], ['义乌', 120.08],
+    ['南京', 118.80], ['苏州', 120.62], ['无锡', 120.30], ['常州', 119.97],
+    ['南通', 120.89], ['徐州', 117.28], ['扬州', 119.41], ['昆山', 120.98],
+    ['成都', 104.07], ['绵阳', 104.68], ['德阳', 104.40], ['宜宾', 104.64],
+    ['武汉', 114.31], ['宜昌', 111.29], ['襄阳', 112.14], ['荆州', 112.24],
+    ['长沙', 112.94], ['株洲', 113.13], ['衡阳', 112.57], ['岳阳', 113.13],
+    ['郑州', 113.63], ['洛阳', 112.45], ['开封', 114.31], ['南阳', 112.53],
+    ['济南', 117.00], ['青岛', 120.38], ['烟台', 121.39], ['潍坊', 119.16],
+    ['临沂', 118.35], ['淄博', 118.05], ['威海', 122.12],
+    ['西安', 108.95], ['咸阳', 108.71], ['宝鸡', 107.14], ['榆林', 109.73],
+    ['沈阳', 123.43], ['大连', 121.62], ['鞍山', 122.99], ['锦州', 121.13],
+    ['长春', 125.32], ['吉林', 126.55], ['哈尔滨', 126.53], ['大庆', 125.10],
+    ['石家庄', 114.51], ['唐山', 118.18], ['保定', 115.46], ['邯郸', 114.49],
+    ['太原', 112.55], ['大同', 113.30], ['临汾', 111.52],
+    ['合肥', 117.28], ['芜湖', 118.38], ['蚌埠', 117.39], ['安庆', 117.05],
+    ['福州', 119.30], ['厦门', 118.09], ['泉州', 118.68], ['漳州', 117.65],
+    ['南昌', 115.89], ['赣州', 114.94], ['九江', 115.99],
+    ['昆明', 102.83], ['大理', 100.27], ['曲靖', 103.80],
+    ['贵阳', 106.63], ['遵义', 106.93],
+    ['南宁', 108.37], ['桂林', 110.29], ['柳州', 109.42],
+    ['海口', 110.20], ['三亚', 109.51],
+    ['兰州', 103.83], ['天水', 105.72],
+    ['西宁', 101.78], ['银川', 106.28], ['乌鲁木齐', 87.62], ['拉萨', 91.11],
+    ['呼和浩特', 111.75], ['包头', 109.84], ['鄂尔多斯', 109.78],
+    ['香港', 114.17], ['澳门', 113.55], ['台北', 121.52], ['高雄', 120.31],
+    ['新加坡', 103.82], ['吉隆坡', 101.69], ['东京', 139.69], ['首尔', 126.98],
+    ['纽约', -74.01], ['洛杉矶', -118.24], ['旧金山', -122.42], ['西雅图', -122.33],
+    ['伦敦', -0.13], ['巴黎', 2.35], ['柏林', 13.40], ['悉尼', 151.21],
+    ['墨尔本', 144.96], ['多伦多', -79.38], ['温哥华', -123.12], ['迪拜', 55.27]
+  ];
+
+  var WX_CLASS = { 木: 'wx-mu', 火: 'wx-huo', 土: 'wx-tu', 金: 'wx-jin', 水: 'wx-shui' };
+  var WX_COLOR = { 木: '#4A7A57', 火: '#B04A34', 土: '#9A7434', 金: '#9C8455', 水: '#39637F' };
+  var NUM_CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  var state = { calendar: 'solar', gender: '男', chart: null, reading: null, dySel: 0 };
+
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- 初始化 ---------- */
+  function init() {
+    var ySel = $('#fYear'), mSel = $('#fMonth'), dSel = $('#fDay');
+    var now = new Date().getFullYear();
+    var html = '';
+    for (var y = 1900; y <= 2100; y++) html += '<option value="' + y + '"' + (y === 1995 ? ' selected' : '') + '>' + y + ' 年</option>';
+    ySel.innerHTML = html;
+    html = '';
+    for (var m = 1; m <= 12; m++) html += '<option value="' + m + '"' + (m === 6 ? ' selected' : '') + '>' + m + ' 月</option>';
+    mSel.innerHTML = html;
+    fillDays();
+
+    var hSel = $('#fHour'), miSel = $('#fMin');
+    html = '';
+    for (var hh = 0; hh < 24; hh++) html += '<option value="' + hh + '"' + (hh === 12 ? ' selected' : '') + '>' + pad(hh) + '</option>';
+    hSel.innerHTML = html;
+    html = '';
+    for (var mm = 0; mm < 60; mm++) html += '<option value="' + mm + '">' + pad(mm) + '</option>';
+    miSel.innerHTML = html;
+
+    var citySel = $('#fCity'), ch = '';
+    CITIES.forEach(function (c) { ch += '<option value="' + c[1] + '"' + (c[0] === '上海' ? ' selected' : '') + '>' + c[0] + '</option>'; });
+    citySel.innerHTML = ch;
+    $('#fLon').value = '121.47';
+
+    ySel.onchange = mSel.onchange = fillDays;
+    citySel.onchange = function () { $('#fLon').value = citySel.value; };
+
+    bindSeg('#segCalendar', function (v) { state.calendar = v; $('#leapTip').style.display = v === 'lunar' ? 'block' : 'none'; });
+    bindSeg('#segGender', function (v) { state.gender = v; });
+
+    $('#fTimeKnown').onchange = function () {
+      var off = this.value === '0';
+      $('#fHour').disabled = off; $('#fMin').disabled = off;
+      if (off) { $('#fHour').value = '12'; $('#fMin').value = '0'; }
+    };
+    $('#btnGo').onclick = run;
+  }
+
+  function fillDays() {
+    var y = +$('#fYear').value, m = +$('#fMonth').value;
+    var dim = new Date(y, m, 0).getDate();
+    var d = +($('#fDay').value || 1);
+    var html = '';
+    for (var i = 1; i <= dim; i++) html += '<option value="' + i + '"' + (i === Math.min(d, dim) ? ' selected' : '') + '>' + i + ' 日</option>';
+    $('#fDay').innerHTML = html;
+  }
+
+  function bindSeg(sel, cb) {
+    var box = $(sel);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      [].forEach.call(box.querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); cb(b.dataset.v);
+    });
+  }
+
+  /* ---------- 排盘 ---------- */
+  function run() {
+    var err = $('#fErr'); err.style.display = 'none';
+    var y = +$('#fYear').value, m = +$('#fMonth').value, d = +$('#fDay').value;
+    var th = +$('#fHour').value, tm = +$('#fMin').value;
+    var known = $('#fTimeKnown').value === '1';
+    var lon = parseFloat($('#fLon').value) || 120;
+    var useTST = $('#fTST').checked;
+    var leap = $('#fLeap').checked;
+
+    if (m === 2 && d === 29 && !(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) {
+      err.textContent = '该年 2 月没有 29 日，请检查日期'; err.style.display = 'block'; return;
+    }
+
+    var chart;
+    try {
+      chart = window.BaziEngine.buildChart({
+        y: y, m: m, d: d, h: th, mi: tm, gender: state.gender, lon: lon,
+        useTST: useTST, calendar: state.calendar, leap: leap, ziRule: '23'
+      });
+    } catch (e) {
+      err.textContent = '排盘出错：' + e.message; err.style.display = 'block'; return;
+    }
+    if (!chart || chart.error) {
+      err.textContent = chart && chart.error ? chart.error : '排盘失败，请检查输入';
+      err.style.display = 'block'; return;
+    }
+    chart.timeKnown = known;
+
+    var reading = window.BaziReading.build(chart);
+    state.chart = chart; state.reading = reading;
+
+    // 默认选中当前大运
+    var nowYear = new Date().getFullYear();
+    var age = nowYear - chart.input.y;
+    var idx = 0;
+    chart.dayun.list.forEach(function (d2, i) { if (age >= d2.startAge - 0.5) idx = i; });
+    state.dySel = idx;
+
+    render();
+    showChart();
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    var c = state.chart, r = state.reading;
+    var out = [];
+
+    /* 头部 */
+    var genderTxt = c.input.gender + '命';
+    out.push('<div class="rhead">');
+    out.push('<div><h2>' + c.pillars[2].gan + c.pillars[2].zhi + '日 · ' + c.dayMaster.wx + '命</h2>');
+    out.push('<div class="sub"><b>' + c.solarText + '</b> 　' + c.lunarText + (c.input.gender ? '　' + genderTxt : '') +
+      '<br>出生地经度 ' + c.input.lon.toFixed(2) + '°E 　真太阳时 <b>' + pad(c.chartTime.h) + ':' + pad(c.chartTime.mi) + '</b>' +
+      (c.tst.offset ? '（' + (c.tst.offset > 0 ? '+' : '') + c.tst.offset + ' 分）' : '（未校正）') +
+      '<br>' + c.monthJie.name + '后（' + c.pillars[1].zhi + '月）　' + (c.dayun.forward ? '顺行' : '逆行') + '排运' +
+      (c.timeKnown ? '' : '<br><span style="color:var(--zhu)">时辰不详，时柱仅供参考</span>') + '</div></div>');
+    out.push('</div>');
+
+    out.push('<div class="quick">' + r.quick.map(function (q) { return '<span>' + esc(q) + '</span>'; }).join('') + '</div>');
+
+    /* 九宫盘（后天八卦方位） */
+    var P = c.pillars, LN = ['年', '月', '日', '时'];
+    out.push('<div class="zj" style="margin-top:18px">');
+
+    out.push('<div class="zj-bar">');
+    out.push('<div><span>节气</span><i>' + c.monthJie.name + '后</i></div>');
+    out.push('<div><span>月令</span><i>' + P[1].zhi + '月</i></div>');
+    out.push('<div><span>空亡</span><i>' + P[2].kong + '</i></div>');
+    out.push('<div><span>真太阳时</span><i>' + pad(c.chartTime.h) + ':' + pad(c.chartTime.mi) + '</i></div>');
+    out.push('<div><span>排运</span><i>' + (c.dayun.forward ? '顺行' : '逆行') + '</i></div>');
+    out.push('</div>');
+
+    out.push('<div class="zj-bar zj-gz">');
+    out.push('<div><span>四柱</span><i style="font-size:11px;color:var(--muted);letter-spacing:.1em">干支</i></div>');
+    P.forEach(function (x, i) {
+      out.push('<div><span>' + LN[i] + '柱</span><i><b class="' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b><b class="' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b></i></div>');
+    });
+    out.push('</div>');
+
+    function gzCell(gua, name, i) {
+      var x = P[i], center = (i === 2);
+      var s = '<div class="jg-cell' + (center ? ' center' : '') + '">';
+      s += '<div class="jg-h">' + gua + ' · ' + name + '</div>';
+      s += '<span class="pill' + (center ? ' zhu' : '') + '">' + (center ? '日主' : x.ganSS) + '</span>';
+      s += '<div class="jg-gz"><b class="' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b></div>';
+      s += '<div class="jg-gz"><b class="' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b></div>';
+      s += '<div class="hide-line">' + x.hide.map(function (h) {
+        return '<span class="' + WX_CLASS[h.gan] + '">' + h.gan + '</span><i>' + h.ss + '</i>';
+      }).join('　') + '</div>';
+      if (center) s += '<div class="jg-meta">' + c.strength.level + ' · ' + c.pattern.name + '</div>';
+      s += '</div>';
+      return s;
+    }
+
+    function auxCell(gua, name, fn) {
+      var s = '<div class="jg-cell"><div class="jg-h">' + gua + ' · ' + name + '</div><div class="jg-list">';
+      P.forEach(function (x, i) {
+        s += '<div class="jg-aux"><span>' + LN[i] + '</span><b>' + fn(x) + '</b></div>';
+      });
+      s += '</div></div>';
+      return s;
+    }
+
+    out.push('<div class="jg">');
+    out.push(gzCell('巽', '年柱', 0));
+    out.push(gzCell('离', '月柱', 1));
+    out.push(gzCell('坤', '时柱', 3));
+    out.push(auxCell('震', '纳音', function (x) { return x.nayin; }));
+    out.push(gzCell('中宫', '日柱', 2));
+    out.push(auxCell('兑', '星运', function (x) { return x.cs; }));
+    out.push(auxCell('艮', '自坐', function (x) { return x.zizuo; }));
+    out.push(auxCell('坎', '空亡', function (x) { return x.kong; }));
+    out.push('<div class="jg-cell"><div class="jg-h">乾 · 取用</div><div class="jg-list">' +
+      '<div class="jg-aux"><span>喜</span><b>' + c.xiyong.xi.join(' ') + '</b></div>' +
+      '<div class="jg-aux"><span>忌</span><b>' + c.xiyong.ji.join(' ') + '</b></div>' +
+      '<div class="jg-aux"><span>十神</span><b>' + (c.ssSorted.slice(0, 2).join('·') || '—') + '</b></div>' +
+      '</div></div>');
+    out.push('</div></div>');
+
+    /* 五行 */
+    var wxOrder = ['木', '火', '土', '金', '水'];
+    out.push('<div class="panel"><div class="panel-h"><h3>五行力量</h3><span>按天干与藏干加权 · 月令加倍</span></div><div class="bars">');
+    wxOrder.forEach(function (w) {
+      var p = c.wuxing.pct[w];
+      out.push('<div class="bar-row"><span class="' + WX_CLASS[w] + '" style="font-family:var(--serif)">' + w + '</span>' +
+        '<span class="bar-track"><i class="bar-fill" style="width:' + Math.max(2, p * 100).toFixed(1) + '%;background:' + WX_COLOR[w] + '"></i></span>' +
+        '<span class="bar-num">' + (p * 100).toFixed(0) + '%</span></div>');
+    });
+    out.push('</div>');
+
+    out.push('<div class="metrics">');
+    out.push('<div class="metric"><b>日主</b><strong>' + c.pillars[2].gan + ' ' + c.dayMaster.wx + '</strong><i>' + c.dayMaster.yy + '干</i></div>');
+    out.push('<div class="metric"><b>旺衰</b><strong>' + c.strength.level + '</strong><i>同党 ' + Math.round(c.strength.ratio * 100) + '%</i></div>');
+    out.push('<div class="metric"><b>格局</b><strong style="font-size:16px">' + c.pattern.name + '</strong><i>月令取格</i></div>');
+    out.push('<div class="metric"><b>喜用</b><strong>' + c.xiyong.xi.join(' ') + '</strong><i>忌 ' + c.xiyong.ji.join(' ') + '</i></div>');
+    out.push('</div>');
+
+    out.push('<div style="margin-top:14px;font-size:13px;color:var(--ink-2);line-height:1.9">' + esc(c.strength.desc) + '</div>');
+    out.push('</div>');
+
+    /* 神煞 */
+    if (c.shensha.length) {
+      out.push('<div class="panel"><div class="panel-h"><h3>神煞</h3><span>共 ' + c.shensha.length + ' 项</span></div><div class="chips">');
+      c.shensha.forEach(function (s) {
+        out.push('<span class="chip" title="' + esc(s.note) + '"><b>' + s.name + '</b><span class="c-where">' + s.where + '</span></span>');
+      });
+      out.push('</div><div class="tip" style="margin-top:10px">神煞只作辅助参考，不单独断事；点击可看简要含义。</div></div>');
+    }
+
+    /* 大运 */
+    out.push('<div class="panel"><div class="panel-h"><h3>大运</h3><span>' + c.dayun.qi.year + ' 岁' + (c.dayun.qi.month ? ' ' + c.dayun.qi.month + ' 个月' : '') + '起运 · ' + (c.dayun.forward ? '顺行' : '逆行') + '</span></div>');
+    out.push('<div class="dy-scroll" id="dyScroll">');
+    c.dayun.list.forEach(function (d, i) {
+      out.push('<div class="dy' + (i === state.dySel ? ' on' : '') + '" data-i="' + i + '">' +
+        '<div class="dy-gz">' + d.gz + '</div>' +
+        '<div class="dy-ss">' + d.ss + '</div>' +
+        '<div class="dy-age">' + Math.round(d.startAge) + ' 岁</div>' +
+        '<div class="dy-yr">' + d.startYear + '</div></div>');
+    });
+    out.push('</div>');
+    out.push('<div id="dyNote" class="dy-note"></div>');
+    out.push('<div class="panel-h" style="margin:20px 0 10px"><h3 style="font-size:14px">流年</h3><span id="lnRange"></span></div>');
+    out.push('<div class="ln-grid" id="lnGrid"></div>');
+    out.push('<div id="lnNote" class="dy-note" style="display:none"></div>');
+    out.push('</div>');
+
+    /* 解读 */
+    out.push('<div class="panel" style="padding-top:8px;padding-bottom:8px">');
+    r.sections.forEach(function (s, i) {
+      out.push('<div class="read-sec">');
+      out.push('<div class="read-h"><span class="num">' + (NUM_CN[i] || (i + 1)) + '</span><h3>' + s.title + '</h3><span class="lead">' + esc(s.lead) + '</span></div>');
+      if (s.stats) {
+        out.push('<div class="read-stats">' + s.stats.map(function (x) { return '<div>' + x.k + '<b>' + x.v + '</b></div>'; }).join('') + '</div>');
+      }
+      s.paras.forEach(function (p) { out.push('<p>' + esc(p) + '</p>'); });
+      out.push('</div>');
+    });
+    out.push('</div>');
+
+    /* 依据说明（不展开推演细目） */
+    out.push('<div class="basis"><b>依据说明</b>：本盘由程序依传统子平法规则生成——按出生地经度校正真太阳时，节气分月、干支纪日定四柱，再取十神、五行旺衰、神煞与大运代入断语规则库逐项比对成文。' +
+      '历法数据覆盖 1900–2100，四柱与农历均经交叉校验；每条结论都能在命盘上找到对应特征，可自行核对。</div>');
+
+    out.push('<div class="disc-box">' + esc(r.disclaimer) + '</div>');
+
+    $('#resultBody').innerHTML = out.join('');
+
+    /* 交互绑定 */
+    bindDayun();
+    renderDayunNote();
+  }
+
+  function logicItem(k, v) {
+    return '<div class="logic-item"><b>' + k + '</b><p>' + v + '</p></div>';
+  }
+
+  function bindDayun() {
+    var scroll = $('#dyScroll');
+    if (!scroll) return;
+    scroll.addEventListener('click', function (e) {
+      var el = e.target.closest('.dy'); if (!el) return;
+      state.dySel = +el.dataset.i;
+      [].forEach.call(scroll.querySelectorAll('.dy'), function (x) { x.classList.remove('on'); });
+      el.classList.add('on');
+      renderDayunNote();
+    });
+  }
+
+  function renderDayunNote() {
+    var c = state.chart, d = c.dayun.list[state.dySel];
+    if (!d) return;
+    var texts = window.BaziReading.texts;
+    $('#dyNote').textContent = d.gz + '运（' + Math.round(d.startAge) + '–' + Math.round(d.startAge + 10) + ' 岁，' + d.startYear + '–' + (d.startYear + 9) + '）：' + (texts.SS_YUN[d.ss] || '');
+
+    var grid = $('#lnGrid'), html = '';
+    var years = [];
+    for (var i = 0; i < 10; i++) years.push(d.startYear + i);
+    years.forEach(function (y) {
+      var idx = ((y - 4) % 60 + 60) % 60;
+      var g = '甲乙丙丁戊己庚辛壬癸'[idx % 10], z = '子丑寅卯辰巳午未申酉戌亥'[idx % 12];
+      var ss = window.BaziEngine.shiShen(c.pillars[2].gan, g);
+      html += '<div class="ln" data-y="' + y + '" data-ss="' + ss + '"><b>' + g + z + '</b><span>' + y + ' · ' + ss + '</span></div>';
+    });
+    grid.innerHTML = html;
+    $('#lnRange').textContent = d.startYear + '–' + (d.startYear + 9);
+    $('#lnNote').style.display = 'none';
+
+    // 自动选中当前流年
+    var curY = new Date().getFullYear();
+    var curEl = grid.querySelector('.ln[data-y="' + curY + '"]');
+    if (curEl) {
+      curEl.classList.add('on');
+      var note0 = $('#lnNote');
+      note0.style.display = 'block';
+      note0.textContent = curY + ' 年：' + (texts.LIUNIAN_TIP[curEl.dataset.ss] || '');
+    }
+
+    grid.onclick = function (e) {
+      var el = e.target.closest('.ln'); if (!el) return;
+      [].forEach.call(grid.querySelectorAll('.ln'), function (x) { x.classList.remove('on'); });
+      el.classList.add('on');
+      var note = $('#lnNote');
+      note.style.display = 'block';
+      note.textContent = el.dataset.y + ' 年：' + (texts.LIUNIAN_TIP[el.dataset.ss] || '');
+    };
+  }
+
+  /* ---------- 视图切换 ---------- */
+  function showChart() {
+    $('#view-home').classList.add('hidden');
+    $('#view-chart').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+  function home() {
+    $('#view-chart').classList.add('hidden');
+    $('#view-home').classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  }
+  function scrollTo(sel) {
+    var el = document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  init();
+  window.App = { home: home, scrollTo: scrollTo };
+})();
+</script>
+</body>
+</html>
