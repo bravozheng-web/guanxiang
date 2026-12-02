@@ -1,408 +1,190 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>观象 · 四柱排盘</title>
-<meta name="description" content="输入出生信息，按节气、真太阳时、干支纪日逐步推演四柱，给出可回溯的命局解读。">
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/noto-serif-sc.css">
-<style>
-  :root{
-    --paper:#F4EFE4; --paper-2:#EFE8D9; --ink:#1D1B18; --ink-2:#4A453D; --ink-3:#7A7368;
-    --red:#9C3A2E; --red-soft:#B95A4B; --gold:#A9854E; --line:#D8CFBB; --line-2:#C9BEAA;
-    --mu:#3E7A5A; --huo:#B5462F; --tu:#A9854E; --jin:#8C8C93; --shui:#2F5D7C;
-    --serif:'Noto Serif SC','Songti SC','SimSun',serif;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--paper); color:var(--ink); font-family:var(--serif);
-    font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(rgba(160,140,105,.10) 1px, transparent 1px);
-    background-size:22px 22px;
-  }
-  .wrap{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
-  a{color:var(--red);text-decoration:none}
-
-  /* ---------- 顶栏 ---------- */
-  .top{border-bottom:1px solid var(--line);background:rgba(244,239,228,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
-  .top .wrap{display:flex;align-items:center;gap:12px;height:58px}
-  .seal{width:34px;height:34px;flex:0 0 34px;border:1.5px solid var(--red);color:var(--red);border-radius:4px;
-    display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;letter-spacing:0}
-  .brand{display:flex;flex-direction:column;line-height:1.25}
-  .brand-t{font-size:17px;letter-spacing:.14em;font-weight:600}
-  .brand-s{font-size:10.5px;letter-spacing:.3em;color:var(--ink-3)}
-  .top-nav{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--ink-2);letter-spacing:.08em}
-
-  /* ---------- Hero ---------- */
-  .hero{padding-top:52px;padding-bottom:6px;text-align:center}
-  .hero h1{font-size:clamp(26px,4.6vw,38px);letter-spacing:.1em;margin:0 0 14px;font-weight:600}
-  .hero p{margin:0 auto;max-width:640px;color:var(--ink-2);font-size:14.5px;line-height:2}
-  .hero-line{width:56px;height:1px;background:var(--gold);margin:22px auto 0;opacity:.7}
-
-  /* ---------- 表单 ---------- */
-  .panel{margin-top:34px;border:1px solid var(--line-2);background:var(--paper-2);border-radius:3px;
-    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 10px 28px -22px rgba(60,45,25,.55)}
-  .panel-h{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
-  .panel-h .dot{width:6px;height:6px;background:var(--red);transform:rotate(45deg)}
-  .panel-h h2{margin:0;font-size:14px;letter-spacing:.16em;font-weight:600}
-  .panel-b{padding:20px}
-
-  .cal-tabs{display:inline-flex;border:1px solid var(--line-2);border-radius:2px;overflow:hidden;margin-bottom:18px}
-  .cal-tab{padding:7px 16px;font-size:13px;background:transparent;border:0;cursor:pointer;color:var(--ink-2);font-family:inherit;letter-spacing:.06em}
-  .cal-tab.on{background:var(--ink);color:var(--paper)}
-
-  .row{display:flex;flex-wrap:wrap;gap:14px 18px;margin-bottom:16px}
-  .field{display:flex;flex-direction:column;gap:6px}
-  .field label{font-size:12px;color:var(--ink-3);letter-spacing:.1em}
-  select,input[type=number],input[type=text]{
-    font-family:inherit;font-size:15px;color:var(--ink);background:#FBF7EE;
-    border:1px solid var(--line-2);border-radius:2px;padding:9px 10px;appearance:none
-  }
-  select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
-    background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
-  select:focus,input:focus{outline:none;border-color:var(--red-soft);box-shadow:0 0 0 3px rgba(156,58,46,.08)}
-  .sel-g{display:flex;align-items:center;gap:0}
-  .sel-g select{border-radius:0}
-  .sel-g select:first-child{border-radius:2px 0 0 2px}
-  .sel-g select:last-child{border-radius:0 2px 2px 0;border-left:0}
-  .sel-g select:nth-child(2){border-left:0}
-
-  .radio-g{display:flex;gap:8px}
-  .radio-g label{display:flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--line-2);border-radius:2px;
-    background:#FBF7EE;cursor:pointer;font-size:14px;letter-spacing:.06em;color:var(--ink-2)}
-  .radio-g input{display:none}
-  .radio-g input:checked + span{color:var(--red);font-weight:600}
-  .radio-g label:has(input:checked){border-color:var(--red-soft);background:#FAF2EC}
-
-  .sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
-  .sw input{width:16px;height:16px;accent-color:var(--red)}
-
-  .submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:6px}
-  .btn{
-    font-family:inherit;font-size:15.5px;letter-spacing:.24em;color:#FBF6EA;background:var(--ink);
-    border:0;border-radius:2px;padding:13px 34px;cursor:pointer;transition:.18s
-  }
-  .btn:hover{background:var(--red)}
-  .btn:active{transform:translateY(1px)}
-  .hint{font-size:12px;color:var(--ink-3);line-height:1.7}
-  .err{color:var(--red);font-size:13px;min-height:20px}
-
-  /* ---------- 结果区 ---------- */
-  .result{margin-top:38px;padding-bottom:10px}
-  .res-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);padding-bottom:12px}
-  .res-h h2{margin:0;font-size:19px;letter-spacing:.12em;font-weight:600}
-  .res-meta{font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
-
-  /* 四柱 */
-  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border:1px solid var(--line-2);background:#FBF7EE}
-  .pil{padding:14px 10px 12px;text-align:center;border-right:1px solid var(--line)}
-  .pil:last-child{border-right:0}
-  .pil-day{background:#FAF2EC}
-  .pil-h{font-size:12.5px;letter-spacing:.12em;color:var(--ink-3);display:flex;align-items:center;justify-content:center;gap:6px}
-  .pil-h em{font-style:normal;font-size:9.5px;letter-spacing:0;color:var(--line-2);border:1px solid var(--line-2);padding:0 3px;border-radius:2px}
-  .pil-ss{font-size:12px;color:var(--red);margin-top:6px;letter-spacing:.06em;min-height:18px}
-  .pil-gz{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px 0 10px}
-  .pil-gz span{font-size:clamp(28px,4.2vw,38px);line-height:1.15;font-weight:600}
-  .wx-木{color:var(--mu)} .wx-火{color:var(--huo)} .wx-土{color:var(--tu)} .wx-金{color:var(--jin)} .wx-水{color:var(--shui)}
-  .pil-hide{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:34px}
-  .pil-hide i{font-style:normal;font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:2px;
-    padding:1px 4px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;word-break:break-all}
-  .pil-hide i em{font-style:normal;font-size:9.5px;color:var(--ink-3);letter-spacing:0}
-  .pil-info{display:grid;grid-template-columns:auto auto;gap:2px 8px;margin:10px 0 0;font-size:11.5px;
-    justify-content:center;border-top:1px dashed var(--line);padding-top:8px}
-  .pil-info dt{color:var(--ink-3);text-align:right}
-  .pil-info dd{margin:0;color:var(--ink-2);text-align:left}
-  .pil-tag{margin-top:8px;font-size:10.5px;color:var(--line-2);letter-spacing:.08em}
-
-  /* 五行/强弱/喜用 */
-  .grid3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin-top:16px}
-  .card{border:1px solid var(--line-2);background:#FBF7EE;padding:16px 16px 14px}
-  .card h3{margin:0 0 12px;font-size:13px;letter-spacing:.14em;color:var(--ink-2);font-weight:600;
-    display:flex;align-items:center;gap:8px}
-  .card h3:before{content:'';width:3px;height:12px;background:var(--gold)}
-  .wx-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px}
-  .wx-k{width:16px;text-align:center;font-weight:600}
-  .wx-bar{flex:1;height:7px;background:#E7DECB;border-radius:1px;overflow:hidden;display:block}
-  .bar-fill{display:block;height:100%;border-radius:1px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-  .bar-fill.wx-木{background:var(--mu)} .bar-fill.wx-火{background:var(--huo)} .bar-fill.wx-土{background:var(--tu)}
-  .bar-fill.wx-金{background:var(--jin)} .bar-fill.wx-水{background:var(--shui)}
-  .wx-v{width:48px;text-align:right;color:var(--ink-3);font-size:11.5px}
-  .st-level{font-size:26px;letter-spacing:.1em;color:var(--ink);margin-bottom:4px}
-  .st-desc{font-size:12.5px;color:var(--ink-2);line-height:1.8}
-  .st-desc b{color:var(--red);font-weight:600}
-  .xy-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-  .xy-k{font-size:12px;color:var(--ink-3);width:38px;letter-spacing:.08em}
-  .chip{font-size:12.5px;padding:1px 9px;border:1px solid var(--line-2);border-radius:2px;background:#F4EFE4}
-  .chip-xi.wx-木{border-color:var(--mu)} .chip-xi.wx-火{border-color:var(--huo)} .chip-xi.wx-土{border-color:var(--tu)}
-  .chip-xi.wx-金{border-color:var(--jin)} .chip-xi.wx-水{border-color:var(--shui)}
-  .chip-ji{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-2)}
-  .xy-note{font-size:12px;color:var(--red);line-height:1.7;margin-top:6px;border-top:1px dashed var(--line);padding-top:8px}
-  .pt-name{font-size:24px;letter-spacing:.08em;margin-bottom:4px}
-  .pt-note{font-size:12.5px;color:var(--ink-2);line-height:1.8}
-
-  /* 神煞 */
-  .ss-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;margin-top:16px;
-    border:1px solid var(--line-2);background:#FBF7EE}
-  .ss-item{padding:11px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .ss-item:nth-child(2n){border-right:0}
-  .ss-n{font-size:14px;color:var(--red);letter-spacing:.06em;margin-right:6px}
-  .ss-w{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:0 4px;border-radius:2px}
-  .ss-t{display:block;font-size:12px;color:var(--ink-2);line-height:1.75;margin-top:4px}
-  .empty{padding:16px;font-size:13px;color:var(--ink-3)}
-
-  /* 大运 */
-  .qi-info{font-size:12.5px;color:var(--ink-3);margin:0 0 12px;letter-spacing:.03em}
-  .dy-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-  .dy-row{display:flex;gap:0;min-width:max-content;border:1px solid var(--line-2);background:#FBF7EE}
-  .dy{padding:10px 12px;text-align:center;border-right:1px solid var(--line);min-width:74px}
-  .dy:last-child{border-right:0}
-  .dy.on{background:#FAF2EC}
-  .dy-age{font-size:10.5px;color:var(--ink-3)}
-  .dy-gz{font-size:17px;letter-spacing:.04em;margin:2px 0;font-weight:600}
-  .dy.on .dy-gz{color:var(--red)}
-  .dy-ss{font-size:10.5px;color:var(--ink-2)}
-  .dy-yr{font-size:10px;color:var(--line-2)}
-  .ln-row{display:flex;gap:0;min-width:max-content;border:1px solid var(--line-2);border-top:0;background:#FBF7EE}
-  .ln{padding:7px 10px;text-align:center;border-right:1px solid var(--line);min-width:64px}
-  .ln:last-child{border-right:0}
-  .ln.on{background:#FAF2EC}
-  .ln-y{font-size:10px;color:var(--ink-3)}
-  .ln-gz{font-size:14px;margin:1px 0}
-  .ln-ss{font-size:10px;color:var(--ink-2)}
-
-  /* 解读 */
-  .read-h{margin-top:34px;display:flex;align-items:center;gap:12px}
-  .read-h h2{margin:0;font-size:18px;letter-spacing:.14em;font-weight:600}
-  .read-h .ln-x{flex:1;height:1px;background:var(--line-2)}
-  .quick{margin:16px 0 0;padding:16px 18px 16px 34px;border-left:2px solid var(--red);background:var(--paper-2)}
-  .quick li{font-size:13.5px;color:var(--ink-2);line-height:2;letter-spacing:.02em}
-  .read-sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-  .read-sec h3{margin:0 0 10px;font-size:16px;letter-spacing:.12em;color:var(--ink);font-weight:600}
-  .read-txt p{margin:0 0 11px;font-size:14.5px;line-height:2.05;color:var(--ink-2);text-align:justify}
-
-  /* 推演过程 */
-  .trace{margin-top:36px;border:1px dashed var(--line-2);background:transparent;padding:18px 20px}
-  .trace h3{margin:0 0 6px;font-size:13.5px;letter-spacing:.14em;color:var(--ink-2)}
-  .trace .tn{font-size:11.5px;color:var(--ink-3);margin-bottom:14px}
-  .tr-step{display:flex;gap:14px;padding:8px 0;border-top:1px dotted var(--line);font-size:12.5px;line-height:1.9}
-  .tr-step:first-of-type{border-top:0}
-  .tr-t{flex:0 0 86px;color:var(--red);letter-spacing:.04em}
-  .tr-d{flex:1;color:var(--ink-2);word-break:break-word}
-
-  /* 免责 */
-  .disclaimer{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--ink-3);line-height:1.9}
-  .foot{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:11.5px;color:var(--ink-3);
-    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.06em}
-
-  [hidden]{display:none !important}
-
-  /* ---------- 平板 ---------- */
-  @media (max-width:860px){
-    .grid3{grid-template-columns:1fr 1fr}
-    .grid3 .card:last-child{grid-column:1 / -1}
-  }
-
-  /* ---------- 移动端 ---------- */
-  @media (max-width:640px){
-    body{font-size:15px}
-    .wrap{padding-left:14px;padding-right:14px}
-    .top .wrap{height:52px;gap:9px}
-    .seal{width:30px;height:30px;flex:0 0 30px;font-size:17px}
-    .brand-t{font-size:15.5px;letter-spacing:.1em}
-    .brand-s{font-size:9px;letter-spacing:.22em}
-    .top-nav{display:none}
-    .hero{padding-top:34px}
-    .hero p{font-size:13.5px;line-height:1.95}
-    .panel{margin-top:24px}
-    .panel-b{padding:15px 13px}
-    .cal-tab{padding:7px 13px;font-size:12.5px}
-    .row{gap:12px 12px}
-    .field{flex:1 1 auto;min-width:0}
-    .sel-g{width:100%}
-    .sel-g select{padding:9px 6px;font-size:14.5px}
-    .sel-g select{padding-right:20px}
-    .radio-g{width:100%}
-    .radio-g label{flex:1;justify-content:center;padding:9px 0}
-    .btn{width:100%;padding:14px 0;letter-spacing:.3em}
-    .submit-row{gap:10px}
-    .res-h h2{font-size:17px}
-    .pillars{margin-top:16px}
-    .pil{padding:11px 3px 10px}
-    .pil-h{font-size:11px;letter-spacing:.02em;gap:3px}
-    .pil-h em{font-size:8px;padding:0 2px}
-    .pil-ss{font-size:10.5px;min-height:16px}
-    .pil-gz span{font-size:26px}
-    .pil-hide{gap:2px;min-height:30px}
-    .pil-hide i{font-size:9.5px;padding:1px 2px;line-height:1.25}
-    .pil-hide i em{font-size:8px}
-    .pil-info{grid-template-columns:1fr;gap:0;font-size:10px;text-align:center}
-    .pil-info dt{display:none}
-    .pil-info dd{text-align:center;font-size:10px;line-height:1.6}
-    .pil-tag{font-size:9px;letter-spacing:0}
-    .grid3{grid-template-columns:1fr;gap:12px;margin-top:12px}
-    .grid3 .card:last-child{grid-column:auto}
-    .card{padding:14px 13px}
-    .ss-list{grid-template-columns:1fr}
-    .ss-item{border-right:0}
-    .quick{padding:13px 14px 13px 28px}
-    .quick li{font-size:13px;line-height:1.9}
-    .read-sec h3{font-size:15px}
-    .read-txt p{font-size:14px;line-height:2}
-    .trace{padding:14px 13px}
-    .tr-step{flex-direction:column;gap:2px}
-    .tr-t{flex:none;font-size:12px}
-    .tr-d{font-size:12px}
-    .foot{flex-direction:column;gap:6px;padding-bottom:30px}
-  }
-</style>
+<meta name="description" content="输入出生时间与地点，生成四柱八字、五行旺衰、大运流年与命理解读。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>:root{--paper:#F4EFE4;--paper-2:#FBF8F1;--ink:#1D1B18;--ink-2:#3D3830;--muted:#8A8175;--line:rgba(29,27,24,.10);--line-2:rgba(29,27,24,.06);--zhu:#9C3A2E;--zhu-soft:#C05B4A;--jin:#A9854E;--dark:#161513;--mu:#4A7A57;--huo:#B04A34;--tu:#9A7434;--jin2:#9C8455;--shui:#39637F;--radius:4px;--shadow:0 1px 2px rgba(29,27,24,.04),0 8px 24px -12px rgba(29,27,24,.18)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(circle at 12% 8%,rgba(169,133,78,.09),transparent 42%),radial-gradient(circle at 88% 2%,rgba(156,58,46,.06),transparent 38%),repeating-linear-gradient(0deg,rgba(29,27,24,.014) 0 1px,transparent 1px 3px);background-attachment:fixed}h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC",STSong,serif;font-weight:600;margin:0;line-height:1.35;letter-spacing:.01em}p{margin:0 0 .9em}a{color:inherit;text-decoration:none}button{font-family:inherit}.wrap{max-width:820px;margin:0 auto;padding:0 24px}.serif{font-family:"Noto Serif SC","Songti SC",STSong,serif}.hidden{display:none!important}.nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(140%) blur(12px);background:rgba(244,239,228,.86);border-bottom:1px solid var(--line-2)}.nav-in{max-width:820px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;cursor:pointer}.seal{width:30px;height:30px;border-radius:3px;background:var(--zhu);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}.brand-t{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.12em}.brand-s{font-size:11px;color:var(--muted);letter-spacing:.18em;margin-left:2px}.nav-sp{flex:1}.nav-link{font-size:13px;color:var(--ink-2);padding:6px 10px;border-radius:3px}.nav-link:hover{background:rgba(29,27,24,.05)}.hero{padding-top:56px;padding-bottom:8px}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.eyebrow{font-size:12px;letter-spacing:.28em;color:var(--jin);text-transform:uppercase;margin-bottom:18px}.hero h1{font-size:44px;line-height:1.22;letter-spacing:.02em}.hero h1 em{font-style:normal;color:var(--zhu)}.hero-sub{margin-top:20px;color:var(--ink-2);font-size:15px;line-height:1.9;max-width:30em}.hero-meta{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap}.hero-meta div{font-size:12px;color:var(--muted);letter-spacing:.04em}.hero-meta strong{display:block;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink);font-weight:600;letter-spacing:0}.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.form{padding:26px 24px 22px}.form-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}.form-h h3{font-size:17px;letter-spacing:.04em}.form-h span{font-size:11px;color:var(--muted);letter-spacing:.12em}.field{margin-bottom:14px}.label{display:block;font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:7px}.seg{display:flex;background:rgba(29,27,24,.045);border-radius:3px;padding:3px;gap:2px}.seg button{flex:1;border:0;background:transparent;padding:8px 0;font-size:13px;color:var(--ink-2);border-radius:2px;cursor:pointer;transition:.18s;letter-spacing:.06em}.seg button.on{background:var(--paper-2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09);font-weight:500}.row3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}select,input[type=number],input[type=text],input[type=time]{width:100%;border:1px solid var(--line);background:#fff;border-radius:3px;padding:9px 10px;font-size:14px;color:var(--ink);font-family:inherit;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238A8175'/></svg>");background-repeat:no-repeat;background-position:right 10px center}input[type=time],input[type=number]{background-image:none}.help-link{font-size:11.5px;color:var(--jin);cursor:pointer}select:focus,input:focus{outline:none;border-color:var(--jin);box-shadow:0 0 0 3px rgba(169,133,78,.12)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.time-pair{display:grid;grid-template-columns:1fr 14px 1fr 14px;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}.check input{accent-color:var(--zhu);width:14px;height:14px}.tip{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:6px}.btn{width:100%;border:0;border-radius:3px;padding:13px 0;font-size:15px;letter-spacing:.18em;background:var(--ink);color:#F7F3EA;cursor:pointer;font-family:"Noto Serif SC",serif;transition:.18s;margin-top:8px}.btn:hover{background:#000}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);letter-spacing:.1em}.btn.ghost:hover{background:rgba(29,27,24,.04)}.err{color:var(--zhu);font-size:12.5px;margin-top:8px;display:none}.section{padding-top:56px;padding-bottom:56px}.section-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;gap:16px}.section-h h2{font-size:24px}.section-h p{font-size:12.5px;color:var(--muted);margin:0;letter-spacing:.06em}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tool{padding:20px 18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.42);transition:.2s;position:relative;overflow:hidden}.tool:hover{background:var(--paper-2);transform:translateY(-2px);box-shadow:var(--shadow)}.tool .idx{font-family:"Noto Serif SC",serif;font-size:11px;color:var(--jin);letter-spacing:.2em}.tool h4{font-size:16px;margin:8px 0 6px}.tool p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}.tool .tag{position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:.1em;padding:2px 6px;border-radius:2px}.tag.on{background:rgba(156,58,46,.1);color:var(--zhu)}.tag.soon{background:rgba(29,27,24,.06);color:var(--muted)}.tool.disabled{opacity:.62}.tool.disabled:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.42)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.step{background:var(--paper-2);padding:20px 18px}.step b{display:block;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--jin);letter-spacing:.14em;margin-bottom:8px}.step p{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.8}footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:24px}section[id],#logicSec{scroll-margin-top:72px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);line-height:1.9}.foot .disc{max-width:52em}.result{padding-top:28px;padding-bottom:64px}.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}.rhead h2{font-size:26px;letter-spacing:.04em}.rhead .sub{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}.rhead .sub b{font-weight:500;color:var(--ink-2)}.back{font-size:12.5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px}.back:hover{color:var(--zhu)}.pan{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.pan-top{display:grid;grid-template-columns:64px repeat(4,1fr);border-bottom:1px solid var(--line)}.pan-top>div{padding:10px 6px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--muted);border-left:1px solid var(--line-2)}.pan-top>div:first-child{border-left:0}.pan-top .day{background:rgba(156,58,46,.05);color:var(--zhu)}.pan-body{display:grid;grid-template-columns:64px repeat(4,1fr)}.pan-lab{padding:8px 6px;text-align:center;font-size:10.5px;color:var(--muted);letter-spacing:.08em;border-top:1px solid var(--line-2);display:flex;align-items:center;justify-content:center}.pan-cell{padding:8px 4px;text-align:center;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2);font-size:13px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}.pan-body>.pan-cell:nth-child(5n+2),.pan-body>.pan-lab:nth-child(5n+1){border-left:0}.gz-big{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.15;font-weight:600}.gz-big.s{font-size:30px}.wx-mu{color:var(--mu)}.wx-huo{color:var(--huo)}.wx-tu{color:var(--tu)}.wx-jin{color:var(--jin2)}.wx-shui{color:var(--shui)}.pill{font-size:11px;padding:1px 7px;border-radius:2px;background:rgba(29,27,24,.05);color:var(--ink-2);letter-spacing:.02em;white-space:nowrap}.pill.zhu{background:rgba(156,58,46,.1);color:var(--zhu)}.hide-line{font-size:11.5px;color:var(--ink-2);line-height:1.6}.hide-line i{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:2px}.daycol{background:rgba(156,58,46,.035)}.panel{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);padding:22px;margin-top:16px}.panel-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;gap:12px}.panel-h h3{font-size:16px;letter-spacing:.06em}.panel-h span{font-size:11px;color:var(--muted);letter-spacing:.06em}.bars{display:flex;flex-direction:column;gap:9px}.bar-row{display:grid;grid-template-columns:26px 1fr 44px;align-items:center;gap:10px;font-size:12px}.bar-track{display:block;height:8px;background:rgba(29,27,24,.06);border-radius:99px;overflow:hidden}.bar-fill{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}.bar-num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.metric{border:1px solid var(--line);background:var(--paper-2);border-radius:var(--radius);padding:14px 14px 12px}.metric b{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:400;margin-bottom:6px}.metric strong{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:600;letter-spacing:.02em}.metric i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:3px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink-2);cursor:default}.chip b{font-weight:500;color:var(--ink)}.chip .c-where{color:var(--jin);margin-left:4px;font-size:11px}.dy-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.dy-scroll::-webkit-scrollbar{height:4px}.dy-scroll::-webkit-scrollbar-thumb{background:rgba(29,27,24,.16);border-radius:9px}.dy{flex:0 0 84px;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:3px;padding:12px 6px 10px;text-align:center;cursor:pointer;transition:.18s}.dy:hover{border-color:var(--jin)}.dy.on{background:var(--ink);border-color:var(--ink)}.dy.on .dy-gz,.dy.on .dy-age,.dy.on .dy-yr{color:#F7F3EA}.dy.on .dy-ss{color:rgba(247,243,234,.66)}.dy-gz{font-family:"Noto Serif SC",serif;font-size:20px;letter-spacing:.02em;line-height:1.3}.dy-ss{font-size:10.5px;color:var(--muted);margin-top:2px}.dy-age{font-size:10px;color:var(--muted);margin-top:6px}.dy-yr{font-size:10px;color:var(--muted)}.dy-note{margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.85;padding:12px 14px;background:rgba(169,133,78,.06);border-left:2px solid var(--jin)}.ln-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px}.ln{border:1px solid var(--line);background:#fff;border-radius:2px;padding:9px 4px;text-align:center;cursor:pointer;transition:.16s}.ln:hover{border-color:var(--jin)}.ln.on{border-color:var(--zhu);background:rgba(156,58,46,.05)}.ln b{display:block;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600}.ln span{font-size:10px;color:var(--muted)}.read-sec{padding:26px 0 22px;border-top:1px solid var(--line)}.read-sec:first-child{border-top:0}.read-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.read-h .num{font-family:"Noto Serif SC",serif;font-size:12px;color:var(--jin);letter-spacing:.1em;flex:0 0 auto}.read-h h3{font-size:19px;letter-spacing:.05em}.read-h .lead{font-size:11.5px;color:var(--muted);margin-left:auto;letter-spacing:.04em;text-align:right}.read-sec p{font-size:14.5px;color:var(--ink-2);line-height:1.95;margin:0 0 10px}.read-stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}.read-stats div{font-size:11px;color:var(--muted);letter-spacing:.06em}.read-stats b{display:block;font-family:"Noto Serif SC",serif;font-size:15px;color:var(--ink);font-weight:600;margin-top:2px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.quick span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);background:rgba(255,255,255,.6);padding:5px 10px;border-radius:2px}.logic{margin-top:10px}.logic-item{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:11px 0;border-top:1px dashed var(--line)}.logic-item:first-child{border-top:0}.logic-item b{font-size:11.5px;color:var(--jin);letter-spacing:.08em;font-weight:500}.logic-item p{font-size:13px;margin:0;color:var(--ink-2);line-height:1.8}.logic-item code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(29,27,24,.055);padding:1px 5px;border-radius:2px;color:var(--ink)}.disc-box{margin-top:28px;padding:16px 18px;border:1px solid var(--line);background:rgba(29,27,24,.025);font-size:11.5px;color:var(--muted);line-height:1.85;border-radius:2px}@media (max-width:720px){.wrap{padding:0 18px}.nav-in{padding:11px 18px}.brand-t{font-size:15px}.brand-s{display:none}.hero{padding-top:28px;padding-bottom:4px}.hero-grid{grid-template-columns:1fr;gap:26px}.hero h1{font-size:32px;line-height:1.28}.hero-sub{font-size:14px;margin-top:14px}.hero-meta{margin-top:18px;gap:20px}.hero-meta strong{font-size:17px}.form{padding:20px 16px 18px}.grid4{grid-template-columns:1fr 1fr;gap:8px}.tool{padding:16px 14px}.tool h4{font-size:15px}.steps{grid-template-columns:1fr}.section{padding-top:36px;padding-bottom:36px}.section-h h2{font-size:20px}.result{padding-top:18px;padding-bottom:44px}.rhead h2{font-size:21px}.rhead{gap:6px;margin-bottom:14px}.pan-top{grid-template-columns:44px repeat(4,1fr)}.pan-body{grid-template-columns:44px repeat(4,1fr)}.pan-top>div{padding:8px 2px;font-size:9.5px;letter-spacing:.06em}.pan-lab{font-size:9px;padding:7px 2px}.pan-cell{font-size:11px;padding:7px 2px}.gz-big{font-size:28px}.gz-big.s{font-size:25px}.pill{font-size:10px;padding:1px 5px}.hide-line{font-size:9.5px;line-height:1.5;word-break:break-all;display:block;width:100%}.panel{padding:16px 14px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px}.metric strong{font-size:17px}.ln-grid{grid-template-columns:repeat(4,1fr)}.read-h{flex-wrap:wrap;gap:8px}.read-h h3{font-size:18px}.read-h .lead{margin-left:0;width:100%;text-align:left}.read-sec p{font-size:14px;line-height:1.9}.logic-item{grid-template-columns:60px 1fr;gap:10px}.foot{flex-direction:column;gap:10px}}@media (max-width:360px){.pan-top{grid-template-columns:38px repeat(4,1fr)}.pan-body{grid-template-columns:38px repeat(4,1fr)}.gz-big{font-size:25px}.ln-grid{grid-template-columns:repeat(3,1fr)}}</style>
 </head>
-<body data-cal="solar">
-
-<div class="top">
-  <div class="wrap">
-    <div class="seal">观</div>
-    <div class="brand">
-      <span class="brand-t">观象</span>
-      <span class="brand-s">四柱排盘</span>
-    </div>
-    <nav class="top-nav">
-      <a href="#form">起盘</a>
-      <a href="#readingBox">解读</a>
-      <a href="#traceBox">推演</a>
-    </nav>
-  </div>
+<body>
+<!-- ===== 顶栏 ===== -->
+<div class="nav">
+<div class="nav-in">
+<div class="brand" onclick="App.home()">
+<div class="seal">观</div>
+<div>
+<div class="brand-t">观象</div>
 </div>
-
-<main class="wrap">
-
-  <section class="hero">
-    <h1>四柱推演</h1>
-    <p>输入出生时间与地点，按节气定月、以干支纪日，逐步排出年、月、日、时四柱；<br class="pc-only">
-      每一步的时间修正与判定依据都会完整列出，结论可以自己核对。</p>
-    <div class="hero-line"></div>
-  </section>
-
-  <form class="panel" id="baziForm" autocomplete="off">
-    <div class="panel-h"><span class="dot"></span><h2>起盘信息</h2></div>
-    <div class="panel-b">
-      <div class="cal-tabs">
-        <button type="button" class="cal-tab on" data-cal="solar">公历</button>
-        <button type="button" class="cal-tab" data-cal="lunar">农历</button>
-      </div>
-
-      <div class="row">
-        <div class="field" style="flex:1 1 320px">
-          <label>出生日期</label>
-          <div class="sel-g">
-            <select id="by"></select>
-            <select id="bm"></select>
-            <select id="bd"></select>
-          </div>
-        </div>
-        <div class="field" style="flex:1 1 200px">
-          <label>出生时刻（24 小时制）</label>
-          <div class="sel-g">
-            <select id="bh"></select>
-            <select id="bmi"></select>
-          </div>
-        </div>
-      </div>
-
-      <div class="row" id="leapWrap" style="display:none">
-        <div class="field">
-          <label>闰月</label>
-          <label class="sw"><input type="checkbox" id="leap"> 该月为闰月</label>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label>性别</label>
-          <div class="radio-g">
-            <label><input type="radio" name="gender" value="男" checked><span>乾造（男）</span></label>
-            <label><input type="radio" name="gender" value="女"><span>坤造（女）</span></label>
-          </div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="field" style="flex:0 1 170px">
-          <label>出生地经度</label>
-          <input type="number" id="blon" step="0.01" min="73" max="135" value="121.47">
-        </div>
-        <div class="field" style="flex:1 1 230px;justify-content:flex-end">
-          <label class="sw"><input type="checkbox" id="tst" checked> 使用真太阳时（按经度与均时差修正）</label>
-        </div>
-        <div class="field">
-          <label>晚子时换日</label>
-          <select id="ziRule" style="min-width:150px">
-            <option value="23" selected>23 时起换日（通行）</option>
-            <option value="0">0 时起换日</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="submit-row">
-        <button type="submit" class="btn">开 始 排 盘</button>
-        <span class="hint">支持 1900—2100 年；不确定经度可关闭真太阳时，按北京时间排。</span>
-      </div>
-      <div class="err" id="formErr"></div>
-    </div>
-  </form>
-
-  <section class="result" id="result" hidden>
-    <div class="res-h">
-      <h2>命盘</h2>
-      <div class="res-meta" id="resTime"></div>
-    </div>
-    <div class="res-meta" id="resMode" style="margin-top:6px"></div>
-
-    <div class="pillars" id="pillars"></div>
-
-    <div class="grid3">
-      <div class="card"><h3>五行能量</h3><div id="wxBars"></div></div>
-      <div class="card"><h3>日主强弱</h3><div id="strengthBox"></div></div>
-      <div class="card"><h3>喜用与格局</h3><div id="xiyongBox"></div><div class="pt-name" id="patternBox" style="margin-top:14px"></div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>神煞</h3>
-      <div class="ss-list" id="shenshaBox"></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>大运与流年</h3>
-      <p class="qi-info" id="qiInfo"></p>
-      <div class="dy-scroll">
-        <div class="dy-row" id="dayunRow"></div>
-        <div class="ln-row" id="liunianRow"></div>
-      </div>
-    </div>
-
-    <div class="read-h"><h2>命局解读</h2><span class="ln-x"></span></div>
-    <ul class="quick" id="quickList"></ul>
-    <div id="readingBox"></div>
-
-    <div class="trace" id="traceBox-wrap">
-      <h3>本盘推演过程</h3>
-      <div class="tn">下列为依据串行，可逐步复核；同名术语在各派口径略有差异，本站统一采用通行子平法。</div>
-      <div id="traceBox"></div>
-    </div>
-
-    <div class="disclaimer">
-      本工具以传统子平法规则推演，输出为文化研究与自我参照之用，不构成医疗、投资、婚姻、法律等任何专业建议。<br>
-      命理讲概率与趋势，不讲必然；重大决定请以现实条件与专业意见为准。
-    </div>
-  </section>
-
-  <div class="foot">
-    <span>观象 · 四柱排盘 v1.0</span>
-    <span>规则库自建 · 推演过程全公开</span>
-  </div>
-</main>
-
+<div class="brand-s">四柱排盘</div>
+</div>
+<div class="nav-sp"></div>
+<a class="nav-link" onclick="App.home()">排盘</a>
+<a class="nav-link" onclick="App.scrollTo('#logicSec')">逻辑</a>
+</div>
+</div>
+<!-- ===== 视图：首页 ===== -->
+<section id="view-home">
+<div class="wrap hero">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">四柱八字 · 在线排盘</div>
+<h1>把出生时刻<br>读成一张<em>命盘</em></h1>
+<p class="hero-sub">
+输入公历或农历生日、时辰与出生地，系统按真太阳时校正后排出年、月、日、时四柱，
+并推演藏干十神、五行旺衰、大运流年，最后按命理规则生成一份可逐条追溯的解读。
+</p>
+<div class="hero-meta">
+<div><strong>4 柱</strong>年月日时</div>
+<div><strong>10 神</strong>比财官印食</div>
+<div><strong>10 步</strong>大运推演</div>
+<div><strong>20+</strong>神煞校验</div>
+</div>
+</div>
+<div class="card form">
+<div class="form-h">
+<h3>开始排盘</h3>
+<span>输入出生信息</span>
+</div>
+<div class="field">
+<div class="seg" id="segCalendar">
+<button class="on" data-v="solar">公历</button>
+<button data-v="lunar">农历</button>
+</div>
+</div>
+<div class="field">
+<label class="label">出生日期</label>
+<div class="row3">
+<select id="fYear"></select>
+<select id="fMonth"></select>
+<select id="fDay"></select>
+</div>
+<div class="tip" id="leapTip" style="display:none">
+<label class="check"><input type="checkbox" id="fLeap"> 该月为闰月</label>
+</div>
+</div>
+<div class="field">
+<label class="label">出生时间</label>
+<div class="row2">
+<div class="time-pair">
+<select id="fHour"></select>
+<span>时</span>
+<select id="fMin"></select>
+<span>分</span>
+</div>
+<select id="fTimeKnown">
+<option value="1">时辰确定</option>
+<option value="0">时辰不详</option>
+</select>
+</div>
+<div class="tip">时辰不详时按正午 12:00 起盘，时柱仅供参考。</div>
+</div>
+<div class="field">
+<label class="label">性别</label>
+<div class="seg" id="segGender">
+<button class="on" data-v="男">男</button>
+<button data-v="女">女</button>
+</div>
+</div>
+<div class="field">
+<label class="label">出生地（用于真太阳时校正）</label>
+<div class="row2">
+<select id="fCity"></select>
+<input type="number" id="fLon" step="0.01" placeholder="经度" value="116.41">
+</div>
+<div class="tip">
+<label class="check"><input type="checkbox" id="fTST" checked> 启用真太阳时校正（经度差 + 均时差）</label>
+</div>
+</div>
+<button class="btn" id="btnGo">排 盘</button>
+<div class="err" id="fErr"></div>
+</div>
+</div>
+</div>
+<!-- 功能矩阵 -->
+<div class="wrap section">
+<div class="section-h">
+<h2>功能模块</h2>
+<p>当前版本仅开放八字排盘</p>
+</div>
+<div class="grid4">
+<div class="tool">
+<span class="tag on">已开放</span>
+<div class="idx">01</div>
+<h4>八字排盘</h4>
+<p>四柱 · 十神 · 旺衰 · 大运流年 · 规则解读</p>
+</div>
+<div class="tool disabled">
+<span class="tag soon">筹备中</span>
+<div class="idx">02</div>
+<h4>六爻起卦</h4>
+<p>纳甲装卦、六亲六神、世应动变</p>
+</div>
+<div class="tool disabled">
+<span class="tag soon">筹备中</span>
+<div class="idx">03</div>
+<h4>八字合盘</h4>
+<p>双盘对照、五行互补、关系走势</p>
+</div>
+<div class="tool disabled">
+<span class="tag soon">筹备中</span>
+<div class="idx">04</div>
+<h4>择日与罗盘</h4>
+<p>吉日筛选、方位参考、二十四山</p>
+</div>
+</div>
+</div>
+<!-- 逻辑说明 -->
+<div class="wrap section" id="logicSec">
+<div class="section-h">
+<h2>这套结论是怎么来的</h2>
+<p>不是随机文案，是可回溯的六步推演</p>
+</div>
+<div class="steps">
+<div class="step">
+<b>01 定时</b>
+<p>按出生地经度换算时差，叠加均时差得到真太阳时；跨节气、跨日界的位置由 1900–2100 的节气时刻表逐分钟判定。</p>
+</div>
+<div class="step">
+<b>02 立柱</b>
+<p>年柱以立春为界、月柱以十二节为界、日柱按儒略日序数推算、时柱用五鼠遁——四柱全部由历法算出，无查表误差。</p>
+</div>
+<div class="step">
+<b>03 取象</b>
+<p>展开地支藏干，按日主与各干五行的生克与阴阳，定出十神、纳音、十二长生、旬空，再核对二十余种神煞。</p>
+</div>
+<div class="step">
+<b>04 量力</b>
+<p>天干、藏干按本气/中气/余气赋权，月令加权后统计五行占比，得出日主旺衰与喜用倾向。</p>
+</div>
+<div class="step">
+<b>05 推运</b>
+<p>依阳男阴女顺排、阴男阳女逆排定大运方向，按「三日折一年」换算起运岁数，逐年生成流年干支。</p>
+</div>
+<div class="step">
+<b>06 成文</b>
+<p>把日主、旺衰、格局、十神分布、夫妻宫与当下大运代入断语规则库，生成分板块解读，并把每一步的中间结果展示给你。</p>
+</div>
+</div>
+</div>
+<footer>
+<div class="wrap foot">
+<div class="disc">
+<strong style="color:var(--ink-2);font-weight:500">说明</strong>：本工具依据传统子平命理规则生成内容，属传统文化与自我认知参考，
+不构成医疗、投资、法律或婚姻决策建议，也不对未来作确定性预测。请理性看待。
+</div>
+<div>观象 · 四柱排盘 v1.0</div>
+</div>
+</footer>
+</section>
+<!-- ===== 视图：结果 ===== -->
+<section id="view-chart" class="hidden">
+<div class="wrap result">
+<div class="back" onclick="App.home()">← 返回重新排盘</div>
+<div id="resultBody"></div>
+</div>
+</section>
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="reading.js"></script>
