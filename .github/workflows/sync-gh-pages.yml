@@ -1,0 +1,31 @@
+name: sync-gh-pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch live site
+        run: |
+          curl -fsSL "https://guanxiang-paipan.pages.dev/" -o /tmp/index.html
+          wc -c /tmp/index.html
+          grep -c "jg-cell" /tmp/index.html
+      - name: Push single-file build to gh-pages
+        run: |
+          git init -q repo && cd repo
+          git config user.name "guanxiang-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin gh-pages
+          git checkout -q gh-pages
+          rm -f app.js engine.js reading.js data.js
+          cp /tmp/index.html index.html
+          git add -A
+          git commit -q -m "sync: 九宫盘版（与线上一致）" || echo "no change"
+          git push -q origin gh-pages
