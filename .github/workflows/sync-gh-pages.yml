@@ -1,4 +1,4 @@
-# sync-gh-pages v4 — 2026-12-03 奇门八宫改版同步
+# sync-gh-pages v5 — 2026-12-03 恢复以生产主站为准
 name: sync-gh-pages
 
 on:
@@ -12,9 +12,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Fetch build
+      - name: Fetch live site
         run: |
-          curl -fsSL "https://aka.doubaocdn.com/s/SqANCa5ucb" -o /tmp/index.html
+          curl -fsSL "https://guanxiang-paipan.pages.dev/" -o /tmp/index.html
           wc -c /tmp/index.html
           grep -c "值使" /tmp/index.html
       - name: Push single-file build to gh-pages
