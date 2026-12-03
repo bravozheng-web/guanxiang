@@ -1462,12 +1462,20 @@ section[id],#logicSec{scroll-margin-top:72px}
     });
     out.push('</div>');
 
-    /* 八宫：一宫一主，四正为四柱（属性随柱入宫），四隅为旺衰、格局、喜用、大运 */
+    /* 八宫：格位与对标盘一致（左上名 / 右上空亡 ○ / 左列干支 / 右列藏音星坐） */
+    /* 空亡按卦位标注：与对标盘同一规则，看空亡地支落在哪一宫 */
+    var PAL_OF_ZHI = { 子: 'c2 r3', 丑: 'c1 r3', 寅: 'c1 r3', 卯: 'c1 r2',
+      辰: 'c1 r1', 巳: 'c1 r1', 午: 'c2 r1', 未: 'c3 r1',
+      申: 'c3 r1', 酉: 'c3 r2', 戌: 'c3 r3', 亥: 'c3 r3' };
+    var KONG = {};
+    (P[2].kong || '').split('').forEach(function (z) { if (PAL_OF_ZHI[z]) KONG[PAL_OF_ZHI[z]] = 1; });
+    function ringOf(cls) { return KONG[cls] ? '<span class="ring" title="此卦位落空亡"></span>' : ''; }
+
     function pCell(i, cls) {
-      var x = P[i], day = (i === 2), kong = (P[2].kong || '').indexOf(x.zhi) >= 0;
+      var x = P[i], day = (i === 2);
       var s = '<div class="jg-cell ' + cls + '">';
       s += '<div class="a' + (day ? ' zhu' : '') + '">' + (day ? '日主' : x.ganSS) + '</div>';
-      s += '<div class="b">' + (kong ? '<span class="ring" title="该柱地支落日柱旬空"></span>' : '') + '</div>';
+      s += '<div class="b">' + ringOf(cls) + '</div>';
       s += '<div class="p"><b class="gz ' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b><b class="gz ' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b></div>';
       s += '<div class="d"><i>藏</i>' + x.hide.map(function (h) {
         return '<span class="' + WX_CLASS[h.gan] + '">' + h.gan + '</span>';
@@ -1481,6 +1489,7 @@ section[id],#logicSec{scroll-margin-top:72px}
     function kCell(name, val, note, cls) {
       var s = '<div class="jg-cell k ' + cls + '">';
       s += '<div class="a nm">' + name + '</div>';
+      s += '<div class="b">' + ringOf(cls) + '</div>';
       s += '<div class="p">' + val + '</div>';
       s += '<div class="d">' + (note || '') + '</div>';
       s += '</div>';
@@ -1504,7 +1513,7 @@ section[id],#logicSec{scroll-margin-top:72px}
     out.push(kCell('大运', dyTxt, DY.ss, 'c3 r3'));
     out.push('</div>');
 
-    out.push('<div class="zj-legend">颜色说明：木火土金水依五行着色，日柱朱色，○ 为该柱地支落日柱旬空</div>');
+    out.push('<div class="zj-legend">颜色说明：木火土金水依五行着色，日柱朱色，○ 为此卦位落空亡</div>');
     out.push('</div>');
 
     /* 五行 */
