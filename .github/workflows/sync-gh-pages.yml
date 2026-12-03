@@ -1,4 +1,4 @@
-# sync-gh-pages v3 — 2026-12-02 九宫样式统一后重新同步
+# sync-gh-pages v4 — 2026-12-03 奇门八宫改版同步
 name: sync-gh-pages
 
 on:
@@ -12,11 +12,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Fetch live site
+      - name: Fetch build
         run: |
-          curl -fsSL "https://guanxiang-paipan.pages.dev/" -o /tmp/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/SqANCa5ucb" -o /tmp/index.html
           wc -c /tmp/index.html
-          grep -c "jg-cell" /tmp/index.html
+          grep -c "值使" /tmp/index.html
       - name: Push single-file build to gh-pages
         run: |
           git init -q repo && cd repo
@@ -28,5 +28,5 @@ jobs:
           rm -f app.js engine.js reading.js data.js
           cp /tmp/index.html index.html
           git add -A
-          git commit -q -m "sync: 九宫盘版（与线上一致）" || echo "no change"
+          git commit -q -m "sync: 奇门八宫盘版" || echo "no change"
           git push -q origin gh-pages
