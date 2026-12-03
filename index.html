@@ -179,23 +179,21 @@ section[id],#logicSec{scroll-margin-top:72px}
 .zj-tab .gzv b{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:600;line-height:1.14}
 .c1{grid-column:1}.c2{grid-column:2}.c3{grid-column:3}.c4{grid-column:4}.c5{grid-column:5}
 .jg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper-2);box-shadow:var(--shadow);margin-top:14px}
-.jg-cell{display:grid;grid-template-areas:"a b" "p d" "p f";grid-template-columns:1fr auto;grid-template-rows:auto auto auto;align-content:start;gap:4px 10px;padding:12px 14px 13px;border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);min-height:132px}
-.jg-cell.attr{grid-template-areas:"a a" "p d" "e f";grid-template-rows:auto auto auto;align-content:start;gap:6px 10px}
+.jg-cell{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"a b" "p p" "n n";gap:7px 10px;padding:13px 15px 14px;border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);min-height:150px}
 .jg-cell.c1{border-left:0}
 .jg-cell.r1{border-top:0}
-.jg-cell .a{grid-area:a;font-size:12px;color:var(--ink-2);letter-spacing:.04em;line-height:1.5;white-space:nowrap}
-.jg-cell .a.nm{color:var(--jin);letter-spacing:.2em;font-size:11.5px}
+.jg-cell .a{grid-area:a;font-size:12px;color:var(--ink-2);letter-spacing:.08em;line-height:1.4;white-space:nowrap}
+.jg-cell .a.nm{color:var(--jin);letter-spacing:.22em;font-size:11.5px}
 .jg-cell .a.zhu{color:var(--zhu)}
-.jg-cell .b{grid-area:b;justify-self:end;padding-top:3px}
-.jg-cell .p{grid-area:p;display:flex;flex-direction:column;line-height:1.05;margin-top:1px}
-.jg-cell .d{grid-area:d;justify-self:end;align-self:start;margin-top:2px}
-.jg-cell .e{grid-area:e}
-.jg-cell .f{grid-area:f;justify-self:end;align-self:start}
-.jg-cell .gz{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:600;line-height:1.12;display:block}
-.jg-cell .d .hide{font-family:"Noto Serif SC",serif;font-size:12px;letter-spacing:.1em;color:var(--ink-2);line-height:1.4}
-.jg-cell .f .ny{font-size:10.5px;color:var(--muted);letter-spacing:.03em;line-height:1.4}
-.jg-cell .v{font-family:"Noto Serif SC",serif;font-size:12px;color:var(--ink-2);letter-spacing:.02em;line-height:1.5;white-space:nowrap}
-.jg-cell .v u{text-decoration:none;font-size:9.5px;color:var(--jin);margin-right:3px;letter-spacing:.02em}
+.jg-cell .b{grid-area:b;justify-self:end;align-self:start;line-height:1}
+.jg-cell .p{grid-area:p;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;line-height:1.14}
+.jg-cell .gz{font-size:28px;font-weight:600;display:block}
+.jg-cell .n{grid-area:n;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:10.5px;color:var(--ink-2);letter-spacing:.02em;line-height:1.6}
+.jg-cell .n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jg-cell .n em{font-style:normal;color:var(--muted)}
+.jg-cell .n i{font-style:normal;color:var(--jin);font-size:9.5px;margin-right:3px;letter-spacing:0}
+.jg-cell.k .p{flex-direction:row;font-size:26px;font-weight:600;color:var(--ink);letter-spacing:.04em;line-height:1.1}
+.jg-cell.k .n{grid-template-columns:1fr;justify-items:center;color:var(--muted)}
 .ring{display:inline-block;width:10px;height:10px;border:1px solid var(--muted);border-radius:50%;opacity:.55}
 .jg-cell.center{background:rgba(29,27,24,.012)}
 .zj-legend{margin-top:10px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.05em}
@@ -313,14 +311,13 @@ section[id],#logicSec{scroll-margin-top:72px}
   .zj-tab>.side{font-size:11px;letter-spacing:.16em}
   .zj-tab>.h{font-size:10px;letter-spacing:.06em;padding:8px 2px}
   .zj-tab .gzv b{font-size:19px}
-  .jg-cell{min-height:104px;padding:8px 9px 9px;gap:2px 6px}
+  .jg-cell{min-height:120px;padding:9px 9px 10px;gap:5px 6px}
   .jg-cell .a{font-size:10px}
-  .jg-cell .a.nm{font-size:9.5px;letter-spacing:.12em}
+  .jg-cell .a.nm{font-size:9.5px;letter-spacing:.1em}
   .jg-cell .gz{font-size:21px}
-  .jg-cell .d .hide{font-size:9.5px;letter-spacing:.02em}
-  .jg-cell .f .ny{font-size:8.5px}
-  .jg-cell .v{font-size:9.5px}
-  .jg-cell .v u{font-size:8px;margin-right:1px}
+  .jg-cell .n{font-size:9px;gap:2px 6px;line-height:1.5}
+  .jg-cell .n i{font-size:8px;margin-right:2px}
+  .jg-cell.k .p{font-size:19px}
   .ring{width:8px;height:8px}
   .zj-legend{font-size:9px;letter-spacing:.02em}
   .pill{font-size:10px;padding:1px 5px}
@@ -338,10 +335,11 @@ section[id],#logicSec{scroll-margin-top:72px}
   .foot{flex-direction:column;gap:10px}
 }
 @media (max-width:360px){
-  .jg-cell{min-height:104px;padding:7px 7px 8px}
+  .jg-cell{min-height:114px;padding:8px 7px 9px}
   .jg-cell .gz{font-size:19px}
-  .jg-cell .d .hide{font-size:9px}
-  .jg-cell .f .ny{font-size:8px}
+  .jg-cell .n{font-size:8.5px;gap:2px 4px}
+  .jg-cell .n i{font-size:7.5px;margin-right:1px}
+  .jg-cell.k .p{font-size:17px}
   .zj-tab>.val{font-size:11.5px}
   .zj-tab .gzv b{font-size:17px}
   .ln-grid{grid-template-columns:repeat(3,1fr)}
@@ -1310,6 +1308,8 @@ section[id],#logicSec{scroll-margin-top:72px}
   ];
 
   var WX_CLASS = { 木: 'wx-mu', 火: 'wx-huo', 土: 'wx-tu', 金: 'wx-jin', 水: 'wx-shui' };
+  var GAN_WX = { 甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土', 己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水' };
+  var ZHI_WX = { 子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', 巳: '火', 午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水' };
   var WX_COLOR = { 木: '#4A7A57', 火: '#B04A34', 土: '#9A7434', 金: '#9C8455', 水: '#39637F' };
   var NUM_CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
@@ -1437,16 +1437,18 @@ section[id],#logicSec{scroll-margin-top:72px}
 
     out.push('<div class="quick">' + r.quick.map(function (q) { return '<span>' + esc(q) + '</span>'; }).join('') + '</div>');
 
-    /* 九宫盘（后天八卦方位，仿对标盘面版式） */
+    /* 九宫盘（一宫一主：四正为四柱，四隅为旺衰/格局/喜用/大运） */
     var P = c.pillars, LN = ['年', '月', '日', '时'];
     out.push('<div class="zj">');
 
     /* 信息表：标签行 + 数值行 + 四柱行 */
     out.push('<div class="zj-tab">');
-    ['日主', '月令', '格局', '空亡', '节气'].forEach(function (t, i) {
+    ['日主', '月令', '节气', '空亡', '起运'].forEach(function (t, i) {
       out.push('<div class="lab c' + (i + 1) + '">' + t + '</div>');
     });
-    [P[2].gan + c.dayMaster.wx, P[1].zhi + '月', c.pattern.name, P[2].kong, c.monthJie.name].forEach(function (t, i) {
+    var QI = c.dayun.qi || {};
+    [P[2].gan + c.dayMaster.wx, P[1].zhi + '月', c.monthJie.name, P[2].kong,
+      (QI.year != null ? QI.year : '') + '岁' + (QI.month ? QI.month + '月' : '')].forEach(function (t, i) {
       out.push('<div class="val c' + (i + 1) + '">' + t + '</div>');
     });
     out.push('<div class="side">四柱</div>');
@@ -1456,45 +1458,52 @@ section[id],#logicSec{scroll-margin-top:72px}
     });
     out.push('</div>');
 
-    /* 八宫：四正为四柱，四隅为四象 */
+    /* 八宫：一宫一主，四正为四柱（属性随柱入宫），四隅为旺衰、格局、喜用、大运 */
     function pCell(i, cls) {
       var x = P[i], day = (i === 2), kong = (P[2].kong || '').indexOf(x.zhi) >= 0;
-      var s = '<div class="jg-cell ' + cls + (day ? ' center' : '') + '">';
+      var s = '<div class="jg-cell ' + cls + '">';
       s += '<div class="a' + (day ? ' zhu' : '') + '">' + (day ? '日主' : x.ganSS) + '</div>';
-      s += '<div class="b">' + (kong ? '<span class="ring"></span>' : '') + '</div>';
+      s += '<div class="b">' + (kong ? '<span class="ring" title="该柱地支落日柱旬空"></span>' : '') + '</div>';
       s += '<div class="p"><b class="gz ' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b><b class="gz ' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b></div>';
-      s += '<div class="d"><span class="hide">' + x.hide.map(function (h) {
+      s += '<div class="n">';
+      s += '<span><i>藏</i>' + x.hide.map(function (h) {
         return '<span class="' + WX_CLASS[h.gan] + '">' + h.gan + '</span>';
-      }).join('') + '</span></div>';
-      s += '<div class="f"><span class="ny">' + x.nayin + '</span></div>';
+      }).join('') + '</span>';
+      s += '<span><i>音</i>' + x.nayin + '</span>';
+      s += '<span><i>星</i>' + x.cs + '</span>';
+      s += '<span><i>坐</i>' + x.zizuo + '</span>';
+      s += '</div>';
       s += '</div>';
       return s;
     }
 
-    function aCell(name, fn, cls) {
-      var s = '<div class="jg-cell attr ' + cls + '">';
+    function kCell(name, val, note, cls) {
+      var s = '<div class="jg-cell k ' + cls + '">';
       s += '<div class="a nm">' + name + '</div>';
-      s += '<div class="p"><span class="v"><u>年</u>' + fn(P[0]) + '</span></div>';
-      s += '<div class="d"><span class="v"><u>月</u>' + fn(P[1]) + '</span></div>';
-      s += '<div class="e"><span class="v"><u>日</u>' + fn(P[2]) + '</span></div>';
-      s += '<div class="f"><span class="v"><u>时</u>' + fn(P[3]) + '</span></div>';
+      s += '<div class="p">' + val + '</div>';
+      s += '<div class="n"><span>' + (note || '') + '</span></div>';
       s += '</div>';
       return s;
     }
+
+    var DY = c.dayun.list[state.dySel] || c.dayun.list[0];
+    var xiTxt = c.xiyong.xi.map(function (w) { return '<span class="' + WX_CLASS[w] + '">' + w + '</span>'; }).join(' ');
+    var jiTxt = c.xiyong.ji.join(' ');
+    var dyTxt = '<span class="' + WX_CLASS[GAN_WX[DY.gan]] + '">' + DY.gan + '</span><span class="' + WX_CLASS[ZHI_WX[DY.zhi]] + '">' + DY.zhi + '</span>';
 
     out.push('<div class="jg">');
-    out.push(aCell('纳音', function (x) { return x.nayin; }, 'c1 r1'));
+    out.push(kCell('旺衰', c.strength.level, '同党 ' + Math.round(c.strength.ratio * 100) + '%', 'c1 r1'));
     out.push(pCell(0, 'c2 r1'));
-    out.push(aCell('星运', function (x) { return x.cs; }, 'c3 r1'));
+    out.push(kCell('格局', c.pattern.name, '月令 ' + P[1].zhi, 'c3 r1'));
     out.push(pCell(3, 'c1 r2'));
     out.push('<div class="jg-cell c2 r2 center"></div>');
     out.push(pCell(1, 'c3 r2'));
-    out.push(aCell('自坐', function (x) { return x.zizuo; }, 'c1 r3'));
+    out.push(kCell('喜用', xiTxt, '忌 ' + jiTxt, 'c1 r3'));
     out.push(pCell(2, 'c2 r3'));
-    out.push(aCell('空亡', function (x) { return x.kong; }, 'c3 r3'));
+    out.push(kCell('大运', dyTxt, DY.ss, 'c3 r3'));
     out.push('</div>');
 
-    out.push('<div class="zj-legend">颜色说明：木、火、土、金、水依五行着色；日柱以朱色标出</div>');
+    out.push('<div class="zj-legend">颜色说明：木火土金水依五行着色，日柱朱色，○ 为该柱地支落日柱旬空</div>');
     out.push('</div>');
 
     /* 五行 */
