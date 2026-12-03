@@ -178,15 +178,15 @@ section[id],#logicSec{scroll-margin-top:72px}
 .zj-tab>.gzv{gap:1px;padding:10px 4px;border-top:1px solid var(--line-2)}
 .zj-tab .gzv b{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:600;line-height:1.14}
 .c1{grid-column:1}.c2{grid-column:2}.c3{grid-column:3}.c4{grid-column:4}.c5{grid-column:5}
-.jg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper-2);box-shadow:var(--shadow);margin-top:14px}
+.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper-2);box-shadow:var(--shadow);margin-top:14px}
 /* 外圈：每宫主干标到盘外（与参考盘同一规则） */
-.jg-wrap{position:relative;margin-top:14px;padding:46px 46px 46px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow)}
+.jg-wrap{position:relative;margin-top:14px;padding:52px 56px 52px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow)}
 .jg-wrap .jg{margin-top:0;border-radius:0;box-shadow:none}
-.jg-ring{position:absolute;left:46px;right:46px;top:46px;bottom:46px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);pointer-events:none}
+.jg-ring{position:absolute;left:56px;right:56px;top:52px;bottom:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));pointer-events:none}
 .jg-ring>div{position:relative}
 .jg-ring .r1{grid-row:1}.jg-ring .r2{grid-row:2}.jg-ring .r3{grid-row:3}
 .jg-ring>div>span{position:absolute;font-family:"Noto Serif SC",serif;line-height:1;white-space:nowrap}
-.jg-ring .rg{font-size:22px}
+.jg-ring .rg{font-size:30px}
 .jg-ring .c1 .rg{left:0;top:50%;transform:translate(-100%,-50%);margin-left:-13px}
 .jg-ring .c3 .rg{right:0;top:50%;transform:translate(100%,-50%);margin-right:-13px}
 .jg-ring .c2.r1 .rg{left:50%;top:0;transform:translate(-50%,-100%);margin-top:-9px}
@@ -197,19 +197,24 @@ section[id],#logicSec{scroll-margin-top:72px}
 .jg-ring .c2.r1 .ma{left:50%;top:0;transform:translate(-50%,-100%);margin-left:20px}
 .jg-ring .c2.r3 .ma{left:50%;bottom:0;transform:translate(-50%,100%);margin-top:5px}
 
-.jg-cell{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr 1fr 1fr;grid-template-areas:"a b" "p d" "p f" "p e";align-content:space-between;gap:6px 12px;padding:13px 15px 14px;border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);min-height:150px}
+.jg-cell{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr 1fr 1fr;grid-template-areas:"a b" "p e" "p e" "p e";align-content:space-between;gap:6px 12px;padding:13px 15px 14px;border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);min-height:150px}
 .jg-cell.c1{border-left:0}
 .jg-cell.r1{border-top:0}
-.jg-cell .a{grid-area:a;font-size:12px;color:var(--ink-2);letter-spacing:.08em;line-height:1.4;white-space:nowrap}
+.jg-cell .a{grid-area:a;font-size:14px;color:var(--ink-2);letter-spacing:.08em;line-height:1.4;white-space:nowrap}
 .jg-cell .a.nm{color:var(--jin);letter-spacing:.22em;font-size:11.5px}
 .jg-cell .a.zhu{color:var(--zhu)}
 .jg-cell .b{grid-area:b;justify-self:end;align-self:start;line-height:1}
-.jg-cell .p{grid-area:p;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-family:"Noto Serif SC",serif;line-height:1.14}
-.jg-cell .gz{font-size:27px;font-weight:600;display:block}
+.jg-cell .p{grid-area:p;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;font-family:"Noto Serif SC",serif;line-height:1.14;gap:0;margin-top:34px}
+.jg-cell .gz{font-size:38px;font-weight:600;display:block}
+.jg-cell .p>.gz+.gz{margin-top:22px}
+.jg-cell .p>.hz{margin-top:11px}
 .jg-cell .d,.jg-cell .f,.jg-cell .e{grid-column:2;text-align:right;justify-self:end;white-space:nowrap;letter-spacing:.03em;line-height:1.5}
 .jg-cell .d{grid-area:d;font-family:"Noto Serif SC",serif;font-size:12px;color:var(--ink-2);letter-spacing:.08em}
 .jg-cell .f{grid-area:f;font-size:10.5px;color:var(--muted)}
-.jg-cell .e{grid-area:e;font-size:10.5px;color:var(--ink-2);line-height:1.75}
+.jg-cell .e{grid-area:e;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:78px;font-size:15px;color:var(--ink-2);line-height:1.2}
+
+.jg-cell .hz{display:block;font-size:11px;min-width:0;color:var(--muted);letter-spacing:.02em;white-space:nowrap;line-height:1.4}
+.jg-cell .hz i{font-style:normal;color:var(--jin);font-size:9px;margin-right:2px}
 .jg-cell .e .sb{display:block}
 .jg-cell .d i,.jg-cell .f i,.jg-cell .e i{font-style:normal;color:var(--jin);font-size:9.5px;margin-right:3px;letter-spacing:0}
 .jg-cell.k .p{flex-direction:row;font-size:26px;font-weight:600;color:var(--ink);letter-spacing:.04em;line-height:1.1;white-space:nowrap}
@@ -332,7 +337,7 @@ section[id],#logicSec{scroll-margin-top:72px}
   .zj-tab>.side{font-size:11px;letter-spacing:.16em}
   .zj-tab>.h{font-size:10px;letter-spacing:.06em;padding:8px 2px}
   .zj-tab .gzv b{font-size:19px}
-  .jg-cell{min-height:120px;padding:9px 9px 10px;gap:5px 6px}
+  .jg-cell{min-height:126px;padding:9px 9px 10px;gap:5px 6px}
   .jg-wrap{padding:32px 26px 32px}
   .jg-ring{left:26px;right:26px;top:32px;bottom:32px}
   .jg-ring .rg{font-size:14.5px}
@@ -346,7 +351,12 @@ section[id],#logicSec{scroll-margin-top:72px}
   .jg-cell .a{font-size:10px}
   .jg-cell .a.nm{font-size:9.5px;letter-spacing:.1em}
   .jg-cell .gz{font-size:21px}
-  .jg-cell .n{font-size:9px;gap:2px 6px;line-height:1.5}
+  .jg-cell .e{font-size:10.5px;line-height:1.8;gap:22px}
+  .jg-cell .p{gap:0;margin-top:13px}
+  .jg-cell .p>.gz+.gz{margin-top:12px}
+  .jg-cell .hz{font-size:8.5px;white-space:normal;line-height:1.35}
+  .jg-cell .hz .ny{display:block}
+  .jg-cell .hz i{font-size:8px}
   .jg-cell .n i{font-size:8px;margin-right:2px}
   .jg-cell.k .p{font-size:20px}
   .jg-cell.k .d{font-size:9px}
@@ -1514,11 +1524,10 @@ section[id],#logicSec{scroll-margin-top:72px}
       var s = '<div class="jg-cell ' + cls + '">';
       s += '<div class="a' + (day ? ' zhu' : '') + '">' + (day ? '日主' : x.ganSS) + '</div>';
       s += '<div class="b">' + ringOf(cls) + '</div>';
-      s += '<div class="p"><b class="gz ' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b><b class="gz ' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b></div>';
-      s += '<div class="d"><i>藏</i>' + x.hide.map(function (h) {
+      s += '<div class="p"><b class="gz ' + WX_CLASS[x.ganWx] + '">' + x.gan + '</b><b class="gz ' + WX_CLASS[x.zhiWx] + '">' + x.zhi + '</b>' +
+        '<span class="hz"><i>藏</i>' + x.hide.map(function (h) {
         return '<span class="' + WX_CLASS[h.gan] + '">' + h.gan + '</span>';
-      }).join('') + '</div>';
-      s += '<div class="f"><i>音</i>' + x.nayin + '</div>';
+      }).join('') + '<span class="ny">· ' + x.nayin + '</span></span></div>';
       s += '<div class="e"><span class="sb"><i>星</i>' + x.cs + '</span><span class="sb"><i>坐</i>' + x.zizuo + '</span></div>';
       s += '</div>';
       return s;
